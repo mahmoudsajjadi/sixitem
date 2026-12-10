@@ -25,6 +25,7 @@ Undetermined  (exact McNemar, alpha = 0.05)
 Cite: sixitem cite
 ```
 
+- **Interactive Space (Hugging Face)**: https://huggingface.co/spaces/sajjadi/sixitem
 - **Calculator** (offline, no tracking): https://mahmoudsajjadi.github.io/sixitem/calculator/
 - **Documentation**: https://mahmoudsajjadi.github.io/sixitem
 - **Paper**: https://github.com/mahmoudsajjadi/sixitem

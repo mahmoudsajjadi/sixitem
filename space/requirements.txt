@@ -1,2 +1,2 @@
-sixitem>=0.1.0
+git+https://github.com/mahmoudsajjadi/sixitem.git#subdirectory=python
 gradio>=4
