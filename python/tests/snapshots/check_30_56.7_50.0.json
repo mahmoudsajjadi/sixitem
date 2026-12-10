@@ -1,0 +1,72 @@
+{
+  "input": "percentages",
+  "result": {
+    "N": 30,
+    "alpha": 0.05,
+    "box": [
+      [
+        17,
+        17
+      ],
+      [
+        15,
+        15
+      ]
+    ],
+    "convention": "round",
+    "decimals": [
+      1,
+      1
+    ],
+    "explanation": "56.7% and 50.0% of 30 correspond to exactly a = 17, b = 15.",
+    "feasible": true,
+    "notes": [],
+    "p_lower": 0.5,
+    "p_upper": 0.8505540192127228,
+    "pairs": [
+      {
+        "a": 17,
+        "b": 15,
+        "p_lower": 0.5,
+        "p_upper": 0.8505540192127228,
+        "verdict": "Impossible"
+      }
+    ],
+    "rA": "56.7%",
+    "rB": "50.0%",
+    "result": {
+      "N": 30,
+      "a": 17,
+      "alpha": 0.05,
+      "b": 15,
+      "delta_pp": 6.666666666666667,
+      "direction": "A>B",
+      "k": 2,
+      "m_crit": -1,
+      "m_max": 13,
+      "notes": [],
+      "p_lower": 0.5,
+      "p_upper": 0.8505540192127228,
+      "phi_max": 0.8744746321952062,
+      "phi_min": -0.8744746321952062,
+      "phi_star": null,
+      "se_range_pp": [
+        4.6320555585310075,
+        17.897109079679925
+      ],
+      "test": "exact",
+      "verdict": "Impossible",
+      "wald_width_range_pp": [
+        18.157324138218673,
+        70.15537844711487
+      ]
+    },
+    "robust": true,
+    "test": "exact",
+    "verdict": "Impossible",
+    "verdict_set": [
+      "Impossible"
+    ]
+  },
+  "schema": "sixitem.check/1"
+}

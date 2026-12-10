@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: MIT
+# DRAFT v1 recipe for conda-forge/staged-recipes. Submit after the PyPI release.
+# Fill the sha256 from https://pypi.org/project/sixitem/#files before submitting.
+context:
+  name: sixitem
+  version: "0.1.0"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: REPLACE_WITH_PYPI_SHA256
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - sixitem = sixitem.cli:run
+
+requirements:
+  host:
+    - python >=3.9
+    - hatchling >=1.27
+    - pip
+  run:
+    - python >=3.9
+
+tests:
+  - python:
+      imports:
+        - sixitem
+  - script:
+      - sixitem 500 72.0 70.0
+      - sixitem cite
+
+about:
+  summary: What reported benchmark accuracies can and cannot say about paired significance.
+  license: MIT
+  license_file: LICENSE
+  homepage: "https://github.com/mahmoudsajjadi/sixitem"
+  documentation: "https://mahmoudsajjadi.github.io/sixitem"
+
+extra:
+  recipe-maintainers:
+    - "mahmoudsajjadi"

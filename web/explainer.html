@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The six-item rule, explained</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  section.step { margin: 2.5rem 0; }
+  input[type=range] { width: 100%; }
+  .big { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin-top: .75rem; }
+  .row div { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; }
+  .row span { display: block; color: var(--muted); font-size: .8rem; }
+  table.tbl { border-collapse: collapse; margin-top: .5rem; font-variant-numeric: tabular-nums; }
+  table.tbl td, table.tbl th { border: 1px solid var(--line); padding: .3rem .7rem; text-align: right; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The six-item rule, explained</h1>
+  <p class="lede">Four short steps with live numbers. Everything runs in your browser; the numbers match the <code>sixitem</code> Python package.</p>
+
+  <section class="step" aria-labelledby="h1">
+    <h2 id="h1">1. Two accuracies hide a table</h2>
+    <p>Model A solves 360 of 500 items and model B solves 350. That fixes the net gain, k = 10, but not how many items B wins and A loses. Call that number <var>m</var>. Drag it.</p>
+    <label for="m">Reverse wins m (items B solves and A misses): <strong id="mv"></strong></label>
+    <input type="range" id="m" min="0" max="140" value="0">
+    <table class="tbl" aria-label="Paired table"><tr><th></th><th>B correct</th><th>B wrong</th></tr>
+      <tr><th>A correct</th><td id="n11"></td><td id="n10"></td></tr>
+      <tr><th>A wrong</th><td id="n01"></td><td id="n00"></td></tr></table>
+    <div class="row">
+      <div><span>exact McNemar p</span><span class="big" id="pm"></span></div>
+      <div><span>item correlation &phi;</span><span class="big" id="phim"></span></div>
+      <div><span>significant at 0.05?</span><span class="big" id="sigm"></span></div>
+    </div>
+    <p class="explain">Every position of the slider is consistent with the reported 72.0% and 70.0%. Significance holds only while m &le; <span id="mc"></span>.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h2">
+    <h2 id="h2">2. The floor: six net items</h2>
+    <p>The best case for A is m = 0: A never loses an item to B. Then the exact p-value is 2<sup>1&minus;k</sup>. Drag k.</p>
+    <label for="k">Net items k: <strong id="kv"></strong></label>
+    <input type="range" id="k" min="1" max="12" value="4">
+    <div class="row">
+      <div><span>smallest possible p</span><span class="big" id="pk"></span></div>
+      <div><span>can it be significant at 0.05?</span><span class="big" id="sk"></span></div>
+    </div>
+    <p class="explain">Below six net items no table reaches p &le; 0.05, whatever the benchmark size and however correlated the models are.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h3">
+    <h2 id="h3">3. Repeated runs: the floor moves, the guarantee does not</h2>
+    <p>Averaging R runs per item makes smaller differences possible in principle. Drag R for a 30-item benchmark.</p>
+    <label for="r">Runs per item R: <strong id="rv"></strong></label>
+    <input type="range" id="r" min="0" max="6" value="0">
+    <div class="row">
+      <div><span>sign-flip floor 6/(N R)</span><span class="big" id="fr"></span></div>
+      <div><span>guaranteed-detectable gain (any R)</span><span class="big" id="gr"></span></div>
+    </div>
+    <p class="explain">The floor shrinks as 1/R; the gain that is detectable for every configuration stays put. Power is bought with items.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h4">
+    <h2 id="h4">4. What to report</h2>
+    <ol>
+      <li>Single run: N, the two counts, and one overlap count (n01 or n11).</li>
+      <li>Never claim a single-run gain below 6/N.</li>
+      <li>Several runs: N, R and the paired item-level SD; test over N items.</li>
+      <li>Add items, not runs.</li>
+    </ol>
+    <p><a href="index.html">Open the calculator</a> to check a specific claim.</p>
+  </section>
+
+  <section class="card" aria-labelledby="hc">
+    <h2 id="hc" style="font-size:1.05rem;margin-top:0">Cite</h2>
+    <p>If this explainer helps, please cite the paper: The six-item rule <code>\citep{sixitem}</code>.</p>
+    <pre id="bib"></pre>
+  </section>
+  <footer><p>Text CC BY 4.0, code MIT.</p></footer>
+</main>
+<script src="data.js"></script>
+<script src="sixitem.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.Sixitem, $ = function (id) { return document.getElementById(id); };
+  $('bib').textContent = window.SIXITEM_DATA.bibtex;
+  var N = 500, a = 360, b = 350, k0 = a - b, mcrit = S.mCrit(k0, 0.05);
+  $('mc').textContent = mcrit;
+  function step1() {
+    var m = +$('m').value, p = S.pExact(k0, m);
+    $('mv').textContent = m;
+    $('n11').textContent = b - m; $('n10').textContent = k0 + m; $('n01').textContent = m; $('n00').textContent = N - a - m;
+    $('pm').textContent = S.fmtP(p); $('phim').textContent = S.fmtFixed(S.phi(N, a, b, m), 3);
+    $('sigm').textContent = p <= 0.05 ? 'yes' : 'no';
+  }
+  function step2() {
+    var k = +$('k').value, p = S.pExact(k, 0);
+    $('kv').textContent = k; $('pk').textContent = S.fmtP(p); $('sk').textContent = p <= 0.05 ? 'possible' : 'impossible';
+  }
+  function step3() {
+    var R = Math.pow(2, +$('r').value);
+    $('rv').textContent = R;
+    $('fr').textContent = S.fmtFixed(S.signflipFloor(30, R).delta_pp, 2) + ' pp';
+    $('gr').textContent = S.fmtFixed(S.guaranteeThreshold(30, 0.5), 2) + ' pp';
+  }
+  $('m').addEventListener('input', step1); $('k').addEventListener('input', step2); $('r').addEventListener('input', step3);
+  step1(); step2(); step3();
+})();
+</script>
+</body>
+</html>

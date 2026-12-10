@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Evaluation report card: significance section (template). Requires booktabs and tabularx.
+\begin{table}[t]
+\centering
+\caption{Significance of headline comparisons (template from the six-item rule report card \citep{sixitem}).}
+\label{tab:significance}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Benchmark and version & SWE-bench Verified, revision \texttt{...} \\
+Items $N$; runs per item $R$ & 500; $R=1$ \\
+Systems & $A$ = \ldots, $B$ = \ldots{} (same items and harness) \\
+Scores & $a=\ldots$ ($\ldots\%$), $b=\ldots$ ($\ldots\%$); net items $k=a-b=\ldots$ \\
+Paired test & exact McNemar over $N$ items \\
+Overlap count & $n_{01}=\ldots$ (items $B$ solves and $A$ misses) \\
+Result & $p=\ldots$, or verdict \textsc{Undetermined} with $p\in[p_L,p_U]$ and $\varphi^\ast=\ldots$ \\
+Multiplicity & $J=\ldots$ comparisons, Holm \\
+Item log & \url{...} (item-level log format) \\
+\bottomrule
+\end{tabularx}
+\end{table}

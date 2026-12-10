@@ -1,0 +1,10 @@
+bibentry(
+  bibtype = "Article",
+  key = "sixitem",
+  title = "The Six-Item Rule: What Reported Accuracies Can and Cannot Tell Us About Significance in LLM Benchmarks",
+  author = "Sajjadi Mohammadabadi, Seyed Mahmoud",
+  journal = "Preprint, under review at Machine Learning",
+  year = "2026",
+  url = "https://github.com/mahmoudsajjadi/sixitem",
+  textVersion = "Sajjadi Mohammadabadi, Seyed Mahmoud (2026). The Six-Item Rule: What Reported Accuracies Can and Cannot Tell Us About Significance in LLM Benchmarks. Preprint, under review at Machine Learning. https://github.com/mahmoudsajjadi/sixitem"
+)

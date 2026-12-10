@@ -1,0 +1,17 @@
+Documentation, cheat sheet, slides, figures and outreach texts
+Copyright (c) 2026 Sajjadi Mohammadabadi, Seyed Mahmoud
+
+These materials (everything under docs/, assets/, outreach/ and audits/*/report.md,
+unless a file states otherwise) are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+SPDX-License-Identifier: CC-BY-4.0
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:    https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt the material for any purpose, including commercially,
+provided you give appropriate credit, link to the license, and indicate if changes
+were made. Suggested credit: "The six-item rule (Sajjadi Mohammadabadi, Seyed Mahmoud, 2026), CC BY 4.0".
+
+Source code (python/, web/*.js, action/, space/, mcp/, tools/) is licensed under
+the MIT License in LICENSE.

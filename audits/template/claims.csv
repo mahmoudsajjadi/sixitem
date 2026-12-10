@@ -1,0 +1,2 @@
+source,URL,locator,benchmark,N,R,model_A,score_A,model_B,score_B,notes
+Example report v1,https://example.org/report,Table 2,SWE-bench Verified,500,1,System A,72.0,System B,70.0,Synthetic example row

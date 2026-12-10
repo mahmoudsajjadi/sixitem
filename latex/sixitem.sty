@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: MIT
+% sixitem.sty -- the six-item rule in LaTeX (LuaLaTeX only).
+% Computes exact McNemar bounds, verdicts and the standard sentence from reported scores.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sixitem}[2026/11/24 v0.1.0 Six-item rule checks (LuaLaTeX)]
+\RequirePackage{iftex}
+\ifluatex\else
+  \PackageError{sixitem}{LuaLaTeX is required}{%
+    sixitem computes its numbers in Lua. Compile with lualatex
+    (on Overleaf: Menu > Compiler > LuaLaTeX). The package does nothing under this engine.}%
+  \expandafter\endinput
+\fi
+\directlua{sixitem = require("sixitem")}
+\newcommand\sixitem@alpha{0.05}
+\newcommand\sixitemsetalpha[1]{\renewcommand\sixitem@alpha{#1}}
+% \sixitemcheck[benchmark]{N}{a}{b}        item counts
+% \sixitemcheckpct[benchmark]{N}{72.0}{70.0} printed percentages (decimals are kept)
+\newcommand\sixitemcheck[4][]{\directlua{sixitem.tex_check("\luaescapestring{#2}", "\luaescapestring{#3}", "\luaescapestring{#4}", "\sixitem@alpha", false, "\luaescapestring{#1}")}}
+\newcommand\sixitemcheckpct[4][]{\directlua{sixitem.tex_check("\luaescapestring{#2}", "\luaescapestring{#3}", "\luaescapestring{#4}", "\sixitem@alpha", true, "\luaescapestring{#1}")}}
+\newcommand\sixitemverdict{\directlua{sixitem.tex_verdict()}}
+\newcommand\sixitempL{\directlua{sixitem.tex_pL()}}
+\newcommand\sixitempU{\directlua{sixitem.tex_pU()}}
+\newcommand\sixitemphistar{\directlua{sixitem.tex_phistar()}}
+\newcommand\sixitemk{\directlua{sixitem.tex_k()}}
+\newcommand\sixitemmcrit{\directlua{sixitem.tex_mcrit()}}
+% The standard sentence; ends with \citep{sixitem} under natbib, \cite{sixitem} otherwise.
+\newcommand\sixitemsentence{\ifdefined\citep\directlua{sixitem.tex_sentence("citep")}\else\directlua{sixitem.tex_sentence("cite")}\fi}
+\endinput

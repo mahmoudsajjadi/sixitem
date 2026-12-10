@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: MIT
+# Publishes to PyPI with Trusted Publishing (OIDC); no API tokens are stored.
+# Usage verified against the README of pypa/gh-action-pypi-publish (release/v1) on 2026-11-24.
+# Inactive until the repository exists and a trusted publisher is registered on PyPI
+# (see RELEASE_CHECKLIST.md). Trusted publishing cannot run from a reusable workflow.
+name: release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fail if any placeholder remains
+        run: python tools/fill_placeholders.py --check
+      - name: Parity with the paper
+        run: |
+          python -m pip install scipy
+          python tools/check_parity.py
+      - name: Build
+        working-directory: python
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: python/dist/
+
+  pypi-publish:
+    name: Upload release to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/sixitem
+    permissions:
+      id-token: write  # mandatory for trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Publish package distributions to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

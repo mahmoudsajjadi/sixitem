@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MIT
+# Runs the JS <-> Python parity tests for the calculator. Deployment happens with the docs
+# (docs.yml copies web/ to /calculator), so this workflow only tests.
+name: web
+on:
+  push:
+    paths: ["web/**", "python/src/**", "tools/make_web_fixtures.py"]
+  pull_request:
+    paths: ["web/**", "python/src/**", "tools/make_web_fixtures.py"]
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Regenerate fixtures and fail if they changed
+        run: |
+          python tools/make_web_fixtures.py
+          git diff --exit-code web/tests/fixtures.json web/data.js
+      - run: node web/tests/parity.test.mjs
+      - name: Page weight under 100 KB
+        run: test $(cat web/index.html web/sixitem.js web/style.css web/data.js | wc -c) -lt 102400

@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: MIT
+name: Atlas addition
+description: Propose a benchmark (or a new version or split) for the power atlas.
+title: "[atlas] <benchmark name>"
+labels: ["atlas"]
+body:
+  - type: markdown
+    attributes:
+      value: The atlas lists only item counts that can be verified from an official source (paper, dataset card or repository).
+  - type: input
+    id: name
+    attributes:
+      label: Benchmark name and version
+    validations:
+      required: true
+  - type: input
+    id: split
+    attributes:
+      label: Split or subset evaluated (e.g. test, diamond)
+    validations:
+      required: true
+  - type: input
+    id: n
+    attributes:
+      label: Number of items N
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL that states N
+      description: Paper (with section or table), dataset card, or repository file.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (other versions, label availability, how the benchmark is usually reported)

@@ -1,0 +1,286 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six-item rule calculator</title>
+<meta name="description" content="Check whether a reported benchmark gain can be statistically significant, from two accuracies on the same items.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Six-item rule calculator</h1>
+  <p class="lede">Two accuracies on the same <var>N</var> items. Is "A outperforms B" impossible, undetermined or guaranteed under an exact paired test? Everything runs in your browser; nothing is sent anywhere.</p>
+
+  <div class="tabs" role="tablist" aria-label="Calculator sections">
+    <button role="tab" id="t-check" aria-controls="p-check" aria-selected="true">Check a claim</button>
+    <button role="tab" id="t-design" aria-controls="p-design" aria-selected="false" tabindex="-1">Design a benchmark</button>
+    <button role="tab" id="t-atlas" aria-controls="p-atlas" aria-selected="false" tabindex="-1">Atlas</button>
+  </div>
+
+  <div role="tabpanel" id="p-design" aria-labelledby="t-design" hidden>
+    <form id="fd" class="card" novalidate>
+      <p class="explain" style="margin-top:0">How many items does a benchmark need to detect a gain with the exact McNemar test (single run, &alpha; two-sided)?</p>
+      <div class="grid">
+        <div><label for="d-delta">Target gain (pp)</label><input id="d-delta" value="2.0"></div>
+        <div><label for="d-pb">Baseline accuracy (%)</label><input id="d-pb" value="70"></div>
+        <div><label for="d-phi">Item correlation &phi;</label><input id="d-phi" value="0.47"></div>
+        <div><label for="d-power">Power (%)</label><input id="d-power" value="80"></div>
+        <div><label for="d-alpha">Level &alpha;</label><select id="d-alpha"><option>0.05</option><option>0.01</option></select></div>
+      </div>
+      <div class="actions"><button class="primary" type="submit">Compute</button></div>
+    </form>
+    <section id="dout" class="card" aria-live="polite" style="margin-top:1rem"></section>
+  </div>
+
+  <div role="tabpanel" id="p-atlas" aria-labelledby="t-atlas" hidden>
+    <section class="card" id="atlas"><p class="explain">The atlas lists, for widely used benchmarks, the smallest gain each can show. It is generated from atlas/benchmarks_extended.yaml.</p></section>
+  </div>
+
+  <div role="tabpanel" id="p-check" aria-labelledby="t-check">
+  <form id="f" novalidate>
+    <div class="grid">
+      <div>
+        <label for="bench">Benchmark <span class="hint">(sets N)</span></label>
+        <select id="bench"><option value="">Custom N</option></select>
+      </div>
+      <div>
+        <label for="N">Items <var>N</var></label>
+        <input id="N" inputmode="numeric" value="500" required>
+      </div>
+      <div>
+        <label for="a">Score of A <span class="hint">(claimed better)</span></label>
+        <input id="a" value="72.0" required>
+      </div>
+      <div>
+        <label for="b">Score of B</label>
+        <input id="b" value="70.0" required>
+      </div>
+      <fieldset>
+        <legend>Scores are</legend>
+        <div class="radios">
+          <span><input type="radio" name="mode" id="m-pct" value="pct" checked><label for="m-pct">percentages</label></span>
+          <span><input type="radio" name="mode" id="m-cnt" value="cnt"><label for="m-cnt">item counts</label></span>
+        </div>
+      </fieldset>
+      <div>
+        <label for="alpha">Level &alpha; <span class="hint">(two-sided)</span></label>
+        <select id="alpha"><option>0.05</option><option>0.01</option><option>0.1</option></select>
+      </div>
+      <div>
+        <label for="R">Runs per item <var>R</var> <span class="hint">(optional)</span></label>
+        <input id="R" inputmode="numeric" placeholder="1">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" type="submit">Check</button>
+      <button type="button" id="copy-latex">Copy LaTeX sentence</button>
+      <button type="button" id="copy-bib">Copy BibTeX</button>
+      <button type="button" id="copy-link">Copy share link</button>
+    </div>
+    <div id="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <section id="out" class="card" aria-live="polite" aria-label="Result"></section>
+  </div>
+
+  <section class="card" style="margin-top:1rem">
+    <h2 style="font-size:1.05rem;margin-top:0">The rule</h2>
+    <p style="margin:0">At two-sided &alpha; = 0.05, a single-run gain of fewer than <strong>six net items</strong> (<var>k</var> = <var>a</var> &minus; <var>b</var> &lt; 6) cannot be significant under an exact McNemar test, on any benchmark and for any item correlation. Above the floor, the verdict depends on how many items <var>B</var> wins that <var>A</var> loses, which marginal accuracies do not reveal. Report the overlap count so readers can check.</p>
+  </section>
+
+  <footer>
+    <p>Cite: <span id="cite-line">The six-item rule \citep{sixitem}</span>. <a href="#" id="show-bib">Show BibTeX</a></p>
+    <pre id="bib" hidden></pre>
+    <p>sixitem calculator <span id="ver"></span>. Code MIT, text CC BY 4.0. Same numbers as <code>pip install sixitem</code>.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="atlas.js"></script>
+<script src="sixitem.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.Sixitem, D = window.SIXITEM_DATA, $ = function (id) { return document.getElementById(id); };
+  var ICON = { Impossible: '✕', Undetermined: '?', 'Rounding-sensitive': '≈', Guaranteed: '✓', Infeasible: '∅' };
+  var last = null;
+  $('ver').textContent = 'v' + D.version;
+  $('bib').textContent = D.bibtex;
+  D.benchmarks.forEach(function (b) {
+    var o = document.createElement('option'); o.value = b.id; o.textContent = b.name + ' (N = ' + b.N + ')'; $('bench').appendChild(o);
+  });
+  $('bench').addEventListener('change', function () {
+    var b = D.benchmarks.filter(function (x) { return x.id === this.value; }, this)[0];
+    if (b) $('N').value = b.N;
+  });
+  $('show-bib').addEventListener('click', function (e) { e.preventDefault(); $('bib').hidden = !$('bib').hidden; });
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function plot(r) {
+    if (!r || r.k < 1 || r.m_max < 1) return '';
+    var W = 520, H = 200, L = 44, B = 30, T = 10, Rr = 12, n = Math.min(r.m_max, 240);
+    var xs = function (m) { return L + (W - L - Rr) * m / r.m_max; };
+    var ys = function (p) { return T + (H - T - B) * (1 - p); };
+    var pts = [];
+    for (var i = 0; i <= n; i++) { var m = Math.round(i * r.m_max / n); pts.push(xs(m).toFixed(1) + ',' + ys(S.pExact(r.k, m)).toFixed(1)); }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Exact McNemar p-value against reverse wins m, from m = 0 to ' + r.m_max + '">';
+    svg += '<line class="axis" x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - Rr) + '" y2="' + (H - B) + '"/><line class="axis" x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '"/>';
+    svg += '<line class="alpha" x1="' + L + '" x2="' + (W - Rr) + '" y1="' + ys(r.alpha) + '" y2="' + ys(r.alpha) + '"/><text x="' + (W - Rr - 4) + '" y="' + (ys(r.alpha) - 4) + '" text-anchor="end">α = ' + r.alpha + '</text>';
+    if (r.m_crit >= 0 && r.m_crit < r.m_max) svg += '<line class="mcrit" x1="' + xs(r.m_crit) + '" x2="' + xs(r.m_crit) + '" y1="' + T + '" y2="' + (H - B) + '"/><text x="' + (xs(r.m_crit) + 4) + '" y="' + (T + 12) + '">m_crit = ' + r.m_crit + '</text>';
+    svg += '<polyline class="curve" points="' + pts.join(' ') + '"/>';
+    svg += '<text x="' + L + '" y="' + (H - 8) + '">0</text><text x="' + (W - Rr) + '" y="' + (H - 8) + '" text-anchor="end">m = ' + r.m_max + '</text>';
+    svg += '<text x="' + (L - 6) + '" y="' + (T + 8) + '" text-anchor="end">1</text><text x="' + (L - 6) + '" y="' + (H - B) + '" text-anchor="end">0</text>';
+    svg += '<text x="' + ((W + L) / 2) + '" y="' + (H - 8) + '" text-anchor="middle">unobserved items B wins and A loses (m)</text></svg>';
+    return '<h3 style="font-size:.95rem;margin:.5rem 0 0">Exact p-value across compatible tables</h3>' + svg;
+  }
+
+  function avgBlock(N, R, alpha, pa, pb, delta) {
+    if (!R || R < 2 || N < 2) return '';
+    var sf = S.signflipFloor(N, R, alpha), tf = S.tGridFloor(N, R, alpha), pbar = (pa + pb) / 2, g = S.guaranteeThreshold(N, pbar, alpha);
+    var verdict = sf.delta_pp === null || Math.abs(delta) < sf.delta_pp - 1e-12 ? 'below grid floor' : (Math.abs(delta) >= g ? 'guaranteed by Theorem 2b' : 'undetermined without paired SD');
+    return '<h3 style="font-size:.95rem">avg@' + R + ' view (scores averaged over runs)</h3><p class="explain"><strong>' + verdict + '</strong>. Sign-flip floor ' +
+      (sf.delta_pp === null ? 'n/a' : S.fmtFixed(sf.delta_pp, 2) + ' pp') + ', paired-t floor ' + (tf.delta_pp === null ? 'n/a' : S.fmtFixed(tf.delta_pp, 2) + ' pp') +
+      ', R-invariant guarantee ' + S.fmtFixed(g, 2) + ' pp at mean accuracy ' + S.fmtFixed(pbar, 3) + '. Floors shrink as 1/R; the guarantee does not. Report the paired item SD and test over N items.</p>';
+  }
+
+  function render() {
+    var out = $('out');
+    var N = parseInt($('N').value, 10), alpha = parseFloat($('alpha').value), mode = document.querySelector('input[name=mode]:checked').value;
+    var a = $('a').value.trim(), b = $('b').value.trim(), R = parseInt($('R').value, 10) || 1;
+    try {
+      if (!(N > 0) || String(N) !== $('N').value.trim()) throw new Error('N must be a positive whole number.');
+      if (mode === 'cnt' && (!/^\d+$/.test(a) || !/^\d+$/.test(b))) throw new Error('Counts must be whole numbers.');
+      var claim = mode === 'cnt' ? S.checkCounts(N, parseInt(a, 10), parseInt(b, 10), alpha) : S.fromPercentages(N, a, b, null, alpha);
+      last = claim;
+      var r = mode === 'cnt' ? claim : claim.result;
+      var benchSel = D.benchmarks.filter(function (x) { return x.id === $('bench').value && x.N === N; })[0];
+      last.benchName = benchSel ? benchSel.name : null;
+      var v = claim.verdict, h = '<span class="verdict v-' + v + '"><span class="icon" aria-hidden="true">' + ICON[v] + '</span>' + v + '</span>';
+      h += '<dl class="facts">';
+      if (v === 'Infeasible') {
+        h += '</dl><p class="explain">' + esc(claim.explanation) + '</p>';
+      } else {
+        if (r) h += '<dt>Net items k</dt><dd>' + r.k + ' (' + (r.k >= 0 ? '+' : '') + S.fmtFixed(r.delta_pp, 2) + ' pp)</dd>';
+        else h += '<dt>Counts</dt><dd>' + esc(claim.explanation) + '</dd>';
+        h += '<dt>Exact p range</dt><dd>[' + S.fmtP(claim.p_lower) + ', ' + S.fmtP(claim.p_upper) + ']</dd>';
+        if (r && r.verdict === 'Undetermined') {
+          h += '<dt>Allowable reverse wins</dt><dd>m_crit = ' + r.m_crit + ' of up to ' + r.m_max + '</dd>';
+          h += '<dt>Needed item correlation</dt><dd>&phi; &ge; ' + S.fmtFixed(r.phi_star, 3) + ' (max ' + S.fmtFixed(r.phi_max, 3) + ')</dd>';
+        }
+        if (r && r.se_range_pp) h += '<dt>Paired SE range</dt><dd>[' + S.fmtFixed(r.se_range_pp[0], 2) + ', ' + S.fmtFixed(r.se_range_pp[1], 2) + '] pp</dd>';
+        h += '</dl>';
+        var expl = { Impossible: 'No paired table compatible with these scores reaches p ≤ ' + alpha + '.',
+          Guaranteed: 'Every compatible paired table is significant at ' + alpha + '.',
+          Undetermined: r ? 'Significant only if A loses at most ' + r.m_crit + ' items to B. Reporting one overlap count settles it.' : '',
+          'Rounding-sensitive': 'The verdict depends on the unrounded counts: ' + claim.verdict_set.join(', ') + '.' }[v] || '';
+        if (r && r.k <= 0) expl = 'A does not score higher than B, so the claim A > B is Impossible.';
+        h += '<p class="explain">' + esc(expl) + '</p>';
+        if (claim.notes) claim.notes.concat(r && r.notes ? r.notes : []).forEach(function (n) { h += '<p class="explain"><em>Note:</em> ' + esc(n) + '</p>'; });
+        h += plot(r);
+        var pa = mode === 'cnt' ? parseInt(a, 10) / N : parseFloat(a) / 100, pb = mode === 'cnt' ? parseInt(b, 10) / N : parseFloat(b) / 100;
+        h += avgBlock(N, R, alpha, pa, pb, 100 * (pa - pb));
+      }
+      out.innerHTML = h;
+      history.replaceState(null, '', '?' + params().toString());
+    } catch (e) {
+      last = null;
+      out.innerHTML = '<p class="err">' + esc(e.message) + '</p>';
+    }
+  }
+  function params() {
+    var p = new URLSearchParams();
+    p.set('N', $('N').value.trim()); p.set('a', $('a').value.trim()); p.set('b', $('b').value.trim()); p.set('alpha', $('alpha').value);
+    if (document.querySelector('input[name=mode]:checked').value === 'cnt') p.set('counts', '1');
+    if ($('R').value.trim()) p.set('R', $('R').value.trim());
+    if ($('bench').value) p.set('bench', $('bench').value);
+    return p;
+  }
+  function copy(text, what) {
+    var done = function () { $('status').textContent = what + ' copied.'; };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { $('status').textContent = 'Copy failed; select the text manually.'; } t.remove(); }
+  }
+  $('f').addEventListener('submit', function (e) { e.preventDefault(); render(); });
+  $('copy-latex').addEventListener('click', function () { if (last) copy(S.latexSentence(last, last.benchName), 'LaTeX sentence'); });
+  $('copy-bib').addEventListener('click', function () { copy(D.bibtex, 'BibTeX'); });
+  $('copy-link').addEventListener('click', function () { copy(location.href.split('?')[0] + '?' + params().toString(), 'Share link'); });
+  // ---- tabs (WAI-ARIA tab pattern: arrow keys move between tabs)
+  var tabs = ['check', 'design', 'atlas'];
+  function show(name, focus) {
+    tabs.forEach(function (t) {
+      var on = t === name, b = $('t-' + t);
+      b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      $('p-' + t).hidden = !on;
+      if (on && focus) b.focus();
+    });
+    if (name === 'atlas') renderAtlas();
+  }
+  tabs.forEach(function (t, i) {
+    $('t-' + t).addEventListener('click', function () { show(t); });
+    $('t-' + t).addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') show(tabs[(i + 1) % tabs.length], true);
+      if (e.key === 'ArrowLeft') show(tabs[(i + tabs.length - 1) % tabs.length], true);
+    });
+  });
+
+  // ---- design tab
+  $('fd').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var out = $('dout');
+    try {
+      var delta = parseFloat($('d-delta').value), pb = parseFloat($('d-pb').value) / 100, ph = parseFloat($('d-phi').value);
+      var pw = parseFloat($('d-power').value) / 100, al = parseFloat($('d-alpha').value);
+      if (!(delta > 0) || !(pw > 0 && pw < 1)) throw new Error('Gain must be positive and power between 0 and 100.');
+      var safe = function (f) { try { return S.nForPower(delta, pb, f, pw, al); } catch (err) { return null; } };
+      var n = S.nForPower(delta, pb, ph, pw, al);
+      var fmt = function (v) { return v === null ? 'not feasible' : v.toLocaleString('en-US'); };
+      out.innerHTML = '<dl class="facts">' +
+        '<dt>' + S.fmtFixed(100 * pw, 0) + '% power at &phi; = ' + esc(ph) + '</dt><dd><strong>N = ' + fmt(n) + '</strong></dd>' +
+        '<dt>for comparison, &phi; = 0</dt><dd>N = ' + fmt(safe(0)) + '</dd>' +
+        '<dt>for comparison, &phi; = 0.75</dt><dd>N = ' + fmt(safe(0.75)) + '</dd>' +
+        '<dt>Not Impossible (floor)</dt><dd>N &ge; ' + fmt(S.nRequiredFloor(delta, al)) + '</dd>' +
+        '<dt>Guaranteed for any R (paired t)</dt><dd>N &ge; ' + fmt(S.nRequiredGuaranteed(delta, pb + delta / 200, al)) + '</dd></dl>' +
+        '<p class="explain">Exact power of the exact McNemar test for "A &gt; B" with true accuracies ' + S.fmtFixed(100 * (pb + delta / 100), 1) + '% and ' + S.fmtFixed(100 * pb, 1) +
+        '%. 0.47 is the cross-family 90th percentile of item correlations on SWE-bench Verified in the paper’s Audit A.</p>';
+    } catch (err) { out.innerHTML = '<p class="err">' + esc(err.message) + '</p>'; }
+  });
+
+  // ---- atlas tab (data from atlas.js when present)
+  var atlasDone = false;
+  function renderAtlas() {
+    if (atlasDone || !window.SIXITEM_ATLAS) return;
+    atlasDone = true;
+    var A = window.SIXITEM_ATLAS, h = '<p class="explain">Atlas ' + esc(A.version) + ': smallest single-run gain (pp) each benchmark can show at &alpha; = 0.05, and the gain guaranteed by the paired t-test for any number of runs. Click a column to sort.</p><table id="atlas-t"><thead><tr>';
+    A.columns.forEach(function (c, i) { h += '<th scope="col"><button type="button" data-i="' + i + '">' + esc(c) + '</button></th>'; });
+    h += '</tr></thead><tbody></tbody></table>';
+    $('atlas').innerHTML = h;
+    var rows = A.rows.slice(), dir = 1, last = -1;
+    function body() { $('atlas-t').tBodies[0].innerHTML = rows.map(function (r) { return '<tr>' + r.map(function (v) { return '<td>' + esc(v) + '</td>'; }).join('') + '</tr>'; }).join(''); }
+    $('atlas-t').tHead.addEventListener('click', function (e) {
+      var i = e.target.getAttribute('data-i'); if (i === null) return; i = +i;
+      dir = i === last ? -dir : 1; last = i;
+      rows.sort(function (x, y) { var a = parseFloat(x[i]), b = parseFloat(y[i]); if (isNaN(a) || isNaN(b)) return dir * String(x[i]).localeCompare(String(y[i])); return dir * (a - b); });
+      body();
+    });
+    body();
+  }
+
+  var q = new URLSearchParams(location.search);
+  if (q.get('N')) $('N').value = q.get('N');
+  if (q.get('a')) $('a').value = q.get('a');
+  if (q.get('b')) $('b').value = q.get('b');
+  if (q.get('alpha')) $('alpha').value = q.get('alpha');
+  if (q.get('R')) $('R').value = q.get('R');
+  if (q.get('bench')) $('bench').value = q.get('bench');
+  if (q.get('counts') === '1') $('m-cnt').checked = true;
+  render();
+  if (tabs.indexOf(q.get('tab')) >= 0) {
+    show(q.get('tab'));
+    if (q.get('tab') === 'design') $('fd').requestSubmit();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Documentation of the sixitem LaTeX package. Compile with: lualatex sixitem-doc.tex
+\documentclass{article}
+\usepackage{natbib}
+\usepackage{sixitem}
+\usepackage{hyperref}
+\title{The \texttt{sixitem} package\\\large Six-item rule checks in LuaLaTeX, v0.1.0}
+\author{Sajjadi Mohammadabadi, Seyed Mahmoud}
+\date{2026-11-24}
+\begin{document}
+\maketitle
+
+\section{Purpose}
+Given two reported accuracies of systems $A$ and $B$ on the same $N$ benchmark items, the
+package computes the sharp range of the exact McNemar $p$-value over all paired tables compatible
+with the report, the verdict (\textsc{Impossible}, \textsc{Undetermined}, \textsc{Guaranteed}),
+the allowable reverse wins $m_{\mathrm{crit}}$ and the tipping-point item correlation
+$\varphi^\ast$, and typesets a standard sentence. At two-sided $\alpha=0.05$ a single-run gain of
+fewer than six net items is never significant under an exact McNemar test.
+
+\section{Usage}
+Compile with \textbf{LuaLaTeX} (on Overleaf: Menu $\to$ Compiler $\to$ LuaLaTeX). Under pdfLaTeX
+or XeLaTeX the package stops with an error.
+\begin{verbatim}
+\usepackage{natbib}   % optional: \citep is used when available, else \cite
+\usepackage{sixitem}
+\sixitemcheckpct[SWE-bench Verified]{500}{72.0}{70.0}  % printed percentages
+\sixitemcheck{500}{360}{350}                           % item counts
+\sixitemsetalpha{0.01}                                 % level (default 0.05)
+\end{verbatim}
+After a check, these commands print the results of the last check:
+\begin{center}
+\begin{tabular}{ll}
+\verb|\sixitemverdict| & verdict \\
+\verb|\sixitempL|, \verb|\sixitempU| & exact McNemar $p$ range \\
+\verb|\sixitemk|, \verb|\sixitemmcrit| & net items $k$ and $m_{\mathrm{crit}}$ \\
+\verb|\sixitemphistar| & $\varphi^\ast$ (Undetermined claims) \\
+\verb|\sixitemsentence| & the standard sentence, ending with \verb|\citep{sixitem}| \\
+\end{tabular}
+\end{center}
+Percentages are read as printed: \texttt{72.0} keeps one decimal, and values that cannot arise
+from a single run on $N$ items are reported as Infeasible.
+
+\section{Example}
+\sixitemcheckpct[SWE-bench Verified]{500}{72.0}{70.0}
+Verdict: \sixitemverdict; $p\in[\sixitempL, \sixitempU]$; $k=\sixitemk$;
+$m_{\mathrm{crit}}=\sixitemmcrit$; $\varphi^\ast=\sixitemphistar$.
+
+\sixitemsentence
+
+\section{Numerics and tests}
+Binomial tails are summed exactly with big integers for $d\le 2000$ discordant items and in log
+space (saddle-point terms) above. The package reproduces the Python package \texttt{sixitem}
+exactly on 283 test cases (verdict, printed $p$ range, $k$, $m_{\mathrm{crit}}$, $\varphi^\ast$
+and the sentence); see \texttt{tools/check\_latex\_parity.py} in the repository.
+
+\section{License and citation}
+Code: MIT. This documentation: CC BY 4.0. Please cite the paper (BibTeX key \texttt{sixitem};
+\texttt{sixitem cite} prints the entry).
+\end{document}

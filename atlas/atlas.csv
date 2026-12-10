@@ -1,0 +1,23 @@
+id,Benchmark,Split,N,Exact 6/N,Mid-p 5/N,Holm J=10,avg@16,Guar .50,Guar .80,Guar .90,80% power gain,+1 pp,+2 pp,+5 pp,source_url,method,note
+aime-2024,AIME 2024,"train (30 problems, AIME I + II)",30,20.00,16.67,30.00,1.25,35.50,22.46,15.88,n/a,no,no,no,https://huggingface.co/datasets/Maxwell-Jia/AIME_2024,hf-size,community upload of the MAA problems
+humaneval,HumanEval,test,164,3.66,3.05,5.49,0.23,15.28,9.67,6.84,10.3,no,no,no,https://huggingface.co/datasets/openai/openai_humaneval,hf-size,
+humaneval-plus,HumanEval+,test,164,3.66,3.05,5.49,0.23,15.28,9.67,6.84,10.3,no,no,no,https://huggingface.co/datasets/evalplus/humanevalplus,hf-size,
+mbpp-full,MBPP (full),full / test,500,1.20,1.00,1.80,0.08,8.76,5.54,3.92,6.0,no,no,no,https://huggingface.co/datasets/google-research-datasets/mbpp,hf-size,
+mbpp-sanitized,MBPP (sanitized),sanitized / test,257,2.33,1.95,3.50,0.15,12.22,7.73,5.46,8.3,no,no,no,https://huggingface.co/datasets/google-research-datasets/mbpp,hf-size,
+gpqa-diamond,GPQA Diamond,diamond subset,198,3.03,2.53,4.55,0.19,13.91,8.80,6.22,9.4,no,no,no,https://arxiv.org/abs/2311.12022,paper,Section 2.3 and Table 2 of arXiv:2311.12022v1
+gpqa-main,GPQA (main),main set,448,1.34,1.12,2.01,0.08,9.26,5.85,4.14,6.3,no,no,no,https://arxiv.org/abs/2311.12022,paper,Section 2.3 and Table 2
+gpqa-extended,GPQA Extended,extended set,546,1.10,0.92,1.65,0.07,8.38,5.30,3.75,5.7,no,no,no,https://arxiv.org/abs/2311.12022,paper,Section 2.3 and Table 2
+math-500,MATH-500,test,500,1.20,1.00,1.80,0.08,8.76,5.54,3.92,6.0,no,no,no,https://huggingface.co/datasets/HuggingFaceH4/MATH-500,hf-size,
+gsm8k,GSM8K,main / test,1319,0.45,0.38,0.68,0.03,5.40,3.41,2.41,3.7,no,no,yes,https://huggingface.co/datasets/openai/gsm8k,hf-size,
+swe-bench-verified,SWE-bench Verified,test,500,1.20,1.00,1.80,0.08,8.76,5.54,3.92,6.0,no,no,no,https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified,hf-size,
+swe-bench-lite,SWE-bench Lite,test,300,2.00,1.67,3.00,0.13,11.31,7.15,5.06,7.7,no,no,no,https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite,hf-size,
+arc-challenge,ARC-Challenge,ARC-Challenge / test,1172,0.51,0.43,0.77,0.03,5.72,3.62,2.56,3.9,no,no,yes,https://huggingface.co/datasets/allenai/ai2_arc,hf-size,
+arc-easy,ARC-Easy,ARC-Easy / test,2376,0.25,0.21,0.38,0.02,4.02,2.54,1.80,2.8,no,no,yes,https://huggingface.co/datasets/allenai/ai2_arc,hf-size,
+mmlu,MMLU,all / test,14042,0.04,0.04,0.06,0.00,1.65,1.05,0.74,1.2,no,yes,yes,https://huggingface.co/datasets/cais/mmlu,hf-size,
+mmlu-pro,MMLU-Pro,test,12032,0.05,0.04,0.07,0.00,1.79,1.13,0.80,1.3,no,yes,yes,https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro,hf-size,
+hellaswag,HellaSwag,validation,10042,0.06,0.05,0.09,0.00,1.96,1.24,0.87,1.4,no,yes,yes,https://huggingface.co/datasets/Rowan/hellaswag,hf-size,"validation is the split usually reported; test (10,003) has no public labels"
+winogrande,WinoGrande,validation,1267,0.47,0.39,0.71,0.03,5.51,3.48,2.46,3.8,no,no,yes,https://huggingface.co/datasets/allenai/winogrande,hf-size,same validation set in every size config
+truthfulqa,TruthfulQA,validation (generation and multiple_choice),817,0.73,0.61,1.10,0.05,6.86,4.34,3.07,4.7,no,no,yes,https://huggingface.co/datasets/truthfulqa/truthful_qa,hf-size,
+ifeval,IFEval,train (the only split),541,1.11,0.92,1.66,0.07,8.42,5.33,3.77,5.7,no,no,no,https://huggingface.co/datasets/google/IFEval,hf-size,
+boolq,BoolQ,validation,3270,0.18,0.15,0.28,0.01,3.43,2.17,1.53,2.4,no,no,yes,https://huggingface.co/datasets/google/boolq,hf-size,
+commonsenseqa,CommonsenseQA,validation,1221,0.49,0.41,0.74,0.03,5.61,3.55,2.51,3.8,no,no,yes,https://huggingface.co/datasets/tau/commonsense_qa,hf-size,

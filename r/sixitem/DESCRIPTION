@@ -1,0 +1,20 @@
+Package: sixitem
+Type: Package
+Title: Paired Significance from Reported Benchmark Accuracies
+Version: 0.1.0
+Authors@R: person("Sajjadi Mohammadabadi, Seyed Mahmoud", role = c("aut", "cre"), email = "mahmoud.sajjadi@unr.edu")
+Description: Sharp ranges of exact, mid-p and asymptotic McNemar p-values over all paired
+    tables compatible with two reported accuracies on the same items, the resulting verdicts
+    (Impossible, Undetermined, Guaranteed), allowable reverse wins and tipping-point item
+    correlation, rounding-aware classification of printed percentages, multiplicity floors,
+    repeated-run guarantees and exact power for benchmark design. Implements the six-item rule.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 3.5.0)
+Imports: stats
+Suggests: testthat (>= 3.0.0), knitr, rmarkdown
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+URL: https://github.com/mahmoudsajjadi/sixitem, https://mahmoudsajjadi.github.io/sixitem
+BugReports: https://github.com/mahmoudsajjadi/sixitem/issues
+RoxygenNote: 7.3.2

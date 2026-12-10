@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mahmoudsajjadi.github.io/sixitem/standard/item_log.schema.json",
+  "title": "Item-level evaluation log record (version 1)",
+  "description": "One JSON object per line (JSON Lines). One record per system, run, item and repetition.",
+  "type": "object",
+  "required": ["benchmark_id", "benchmark_version", "item_id", "run_id", "system_id", "score", "run_index"],
+  "properties": {
+    "benchmark_id": {"type": "string", "minLength": 1, "description": "Stable benchmark identifier, e.g. swe-bench-verified"},
+    "benchmark_version": {"type": "string", "minLength": 1, "description": "Dataset revision, commit or release tag"},
+    "item_id": {"type": ["string", "integer"], "description": "Item identifier as published by the benchmark"},
+    "run_id": {"type": "string", "minLength": 1, "description": "Identifier of the evaluation run (configuration + date)"},
+    "system_id": {"type": "string", "minLength": 1, "description": "Model or system identifier"},
+    "score": {"type": "number", "minimum": 0, "maximum": 1, "description": "Per-item score: 0/1 correctness or a value in [0, 1]"},
+    "run_index": {"type": "integer", "minimum": 0, "description": "0-based repetition index r within the run (avg@R)"},
+    "seed": {"type": "integer"},
+    "temperature": {"type": "number"},
+    "timestamp": {"type": "string", "description": "ISO 8601 date or date-time"},
+    "cluster_id": {"type": ["string", "integer"], "description": "Group of dependent items, e.g. source repository"}
+  },
+  "patternProperties": {"^x_": {}},
+  "additionalProperties": false
+}

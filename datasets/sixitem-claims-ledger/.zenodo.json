@@ -1,0 +1,26 @@
+{
+  "title": "sixitem claims ledger v2026Q4: published LLM benchmark comparisons classified by the six-item rule",
+  "upload_type": "dataset",
+  "description": "Hand-verified headline comparisons from technical reports and papers with exact source locators, protocol notes and Rule P verdicts (paper Appendix B). Quarterly versions.",
+  "creators": [
+    {
+      "name": "Sajjadi Mohammadabadi, Seyed Mahmoud"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "benchmark evaluation",
+    "reproducibility",
+    "McNemar test",
+    "audit"
+  ],
+  "version": "v2026Q4",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mahmoudsajjadi/sixitem",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article"
+    }
+  ]
+}

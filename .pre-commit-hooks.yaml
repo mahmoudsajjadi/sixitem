@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# pre-commit hook: warn (never fail) about benchmark comparisons in Markdown and LaTeX files.
+# Projects list their benchmarks in sixitem.yaml, e.g.
+#   benchmarks:
+#     SWE-bench Verified: 500
+- id: sixitem-lint
+  name: six-item rule check of comparison claims
+  description: Flags "X% vs Y% on <benchmark>" claims that are not guaranteed significant; suggests sixitem check.
+  entry: sixitem lint
+  language: python
+  types_or: [markdown, tex]
+  verbose: true

@@ -1,0 +1,48 @@
+---
+title: "The six-item rule in R"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{The six-item rule in R}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
+```{r setup}
+library(sixitem)
+```
+
+A paper reports 72.0 % for model A and 70.0 % for baseline B on SWE-bench Verified (N = 500
+items): 360 and 350 solved items, a net gain of k = 10. The paired table behind these numbers is
+not reported. `check_counts()` computes the exact McNemar p-value over every compatible table.
+
+```{r}
+r <- check_counts(500, 360, 350)
+r
+```
+
+The claim is Undetermined: significant if and only if A loses at most `r r$m_crit` items to B,
+that is, item-level correlation of at least `r sprintf("%.3f", r$phi_star)`.
+
+Printed percentages are read exactly, and values that cannot come from a single run are flagged:
+
+```{r}
+from_percentages(500, "72.0", "70.0")$verdict
+from_percentages(500, "49.2", "48.9")$verdict
+```
+
+The floor: at two-sided alpha = 0.05 no single-run gain of fewer than six net items can be
+significant under an exact McNemar test.
+
+```{r}
+floors(0.05)
+```
+
+Designing a benchmark: items needed for 80 % power to detect +5 percentage points over a 70 %
+baseline when the item correlation is 0.3:
+
+```{r}
+n_for_power(5, p_b = 0.70, phi = 0.3)
+```
+
+Please cite the paper: `citation("sixitem")`.

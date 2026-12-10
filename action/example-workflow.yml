@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# Copy to .github/workflows/six-item-audit.yml in a leaderboard repository.
+name: six-item audit
+on:
+  pull_request:
+    paths: ["leaderboard/scores.csv"]
+  push:
+    branches: [main]
+    paths: ["leaderboard/scores.csv"]
+
+permissions:
+  contents: read
+  # pull-requests: write   # only if comment-on-pr is "true"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: mahmoudsajjadi/sixitem/action@v0
+        with:
+          scores-file: leaderboard/scores.csv
+          bench: swe-bench-verified
+          fail-on: none

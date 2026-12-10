@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: CC-BY-4.0
+site_name: sixitem
+site_description: What reported benchmark accuracies can and cannot say about paired significance.
+# Set SIXITEM_DOCS_URL / SIXITEM_REPO_URL in the docs workflow; the defaults are for local builds only.
+site_url: !ENV [SIXITEM_DOCS_URL, "https://example.invalid/sixitem/"]
+repo_url: !ENV [SIXITEM_REPO_URL, "https://example.invalid/sixitem-repo"]
+docs_dir: docs
+copyright: >-
+  Cite: The six-item rule, Sajjadi Mohammadabadi, Seyed Mahmoud (2026), <code>\citep{sixitem}</code> &middot;
+  <a href="cite/">How to cite</a> &middot; Text CC BY 4.0, code MIT.
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: { icon: material/brightness-7, name: Dark mode }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: { icon: material/brightness-4, name: Light mode }
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [../python/src]
+          options:
+            docstring_style: numpy
+            show_source: false
+            show_root_heading: true
+            members_order: source
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.superfences
+  - pymdownx.arithmatex: { generic: true }
+
+extra_javascript:
+  - js/sortable.js
+
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - Reporting standard: reporting.md
+  - Calculator: calculator/index.html
+  - Designing a benchmark: design.md
+  - Benchmark atlas: atlas.md
+  - Correlation priors:
+      - Overview: priors.md
+      - Validation: priors-validation.md
+  - Diagnostic tests: clinical.md
+  - Concepts:
+      - The paired table: concepts/paired-table.md
+      - Three verdicts: concepts/verdicts.md
+      - m_crit and phi*: concepts/mcrit-phistar.md
+      - Rounding and infeasible reports: concepts/rounding.md
+      - "avg@R: add items, not runs": concepts/avg-r.md
+      - pass@kappa and bounded scores: concepts/passk.md
+      - Multiplicity: concepts/multiplicity.md
+      - Pooling across benchmarks: concepts/pooling.md
+  - Recipes:
+      - Authors: recipes/authors.md
+      - Reviewers: recipes/reviewers.md
+      - Leaderboard maintainers: recipes/leaderboards.md
+      - Harness users: recipes/harness.md
+  - API reference: api.md
+  - Badges: badges.md
+  - FAQ: faq.md
+  - How to cite: cite.md
+  - Changelog: changelog.md

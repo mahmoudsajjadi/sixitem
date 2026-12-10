@@ -1,0 +1,134 @@
+{
+ "swe-bench-verified": {
+  "n_undetermined_pairs": 128,
+  "brier": 0.1024,
+  "brier_base_rate": 0.2498,
+  "base_rate": 0.516,
+  "calibration": [
+   {
+    "bin": "[0.0, 0.1)",
+    "n": 66,
+    "mean_predicted": 0.004,
+    "observed_rate": 0.076
+   },
+   {
+    "bin": "[0.1, 0.3)",
+    "n": 6,
+    "mean_predicted": 0.23,
+    "observed_rate": 1.0
+   },
+   {
+    "bin": "[0.3, 0.5)",
+    "n": 12,
+    "mean_predicted": 0.423,
+    "observed_rate": 0.917
+   },
+   {
+    "bin": "[0.5, 0.7)",
+    "n": 6,
+    "mean_predicted": 0.613,
+    "observed_rate": 1.0
+   },
+   {
+    "bin": "[0.7, 0.9)",
+    "n": 4,
+    "mean_predicted": 0.719,
+    "observed_rate": 1.0
+   },
+   {
+    "bin": "[0.9, 1.0]",
+    "n": 34,
+    "mean_predicted": 0.99,
+    "observed_rate": 1.0
+   }
+  ]
+ },
+ "swe-bench-lite": {
+  "n_undetermined_pairs": 194,
+  "brier": 0.1274,
+  "brier_base_rate": 0.2487,
+  "base_rate": 0.464,
+  "calibration": [
+   {
+    "bin": "[0.0, 0.1)",
+    "n": 112,
+    "mean_predicted": 0.009,
+    "observed_rate": 0.071
+   },
+   {
+    "bin": "[0.1, 0.3)",
+    "n": 11,
+    "mean_predicted": 0.221,
+    "observed_rate": 1.0
+   },
+   {
+    "bin": "[0.3, 0.5)",
+    "n": 22,
+    "mean_predicted": 0.396,
+    "observed_rate": 1.0
+   },
+   {
+    "bin": "[0.5, 0.7)",
+    "n": 13,
+    "mean_predicted": 0.611,
+    "observed_rate": 1.0
+   },
+   {
+    "bin": "[0.7, 0.9)",
+    "n": 6,
+    "mean_predicted": 0.804,
+    "observed_rate": 1.0
+   },
+   {
+    "bin": "[0.9, 1.0]",
+    "n": 30,
+    "mean_predicted": 0.994,
+    "observed_rate": 1.0
+   }
+  ]
+ },
+ "arc-challenge": {
+  "n_undetermined_pairs": 89,
+  "brier": 0.0256,
+  "brier_base_rate": 0.2409,
+  "base_rate": 0.596,
+  "calibration": [
+   {
+    "bin": "[0.0, 0.1)",
+    "n": 31,
+    "mean_predicted": 0.012,
+    "observed_rate": 0.0
+   },
+   {
+    "bin": "[0.1, 0.3)",
+    "n": 4,
+    "mean_predicted": 0.203,
+    "observed_rate": 0.25
+   },
+   {
+    "bin": "[0.3, 0.5)",
+    "n": 2,
+    "mean_predicted": 0.432,
+    "observed_rate": 0.5
+   },
+   {
+    "bin": "[0.5, 0.7)",
+    "n": 2,
+    "mean_predicted": 0.616,
+    "observed_rate": 1.0
+   },
+   {
+    "bin": "[0.7, 0.9)",
+    "n": 3,
+    "mean_predicted": 0.811,
+    "observed_rate": 0.667
+   },
+   {
+    "bin": "[0.9, 1.0]",
+    "n": 47,
+    "mean_predicted": 0.992,
+    "observed_rate": 1.0
+   }
+  ]
+ }
+}

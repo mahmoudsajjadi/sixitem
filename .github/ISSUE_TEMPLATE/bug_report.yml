@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+name: Bug report or numerical discrepancy
+description: Something computed wrongly or crashed.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Exact inputs
+      description: Command or Python call, with N, the two scores as printed, alpha and test.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What you got
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and its source
+  - type: input
+    id: version
+    attributes:
+      label: sixitem version and Python version
+    validations:
+      required: true

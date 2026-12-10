@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Benchmark power atlas v1.0 - item counts, each verified on 2026-11-24 by fetching the source.
+# method "hf-size": rows per config/split from the Hub's datasets-server API
+#   (https://datasets-server.huggingface.co/size?dataset=<id>); "paper": count stated in the paper text.
+# One entry per version or split when several are in use. Gated datasets are not queried.
+# Omitted (could not verify without logging in to a gated dataset): Humanity's Last Exam (cais/hle).
+version: "1.0"
+verified: "2026-11-24"
+benchmarks:
+  - {id: aime-2024, name: "AIME 2024", split: "train (30 problems, AIME I + II)", N: 30, method: hf-size,
+     source_url: "https://huggingface.co/datasets/Maxwell-Jia/AIME_2024", note: "community upload of the MAA problems"}
+  - {id: humaneval, name: "HumanEval", split: "test", N: 164, method: hf-size,
+     source_url: "https://huggingface.co/datasets/openai/openai_humaneval"}
+  - {id: humaneval-plus, name: "HumanEval+", split: "test", N: 164, method: hf-size,
+     source_url: "https://huggingface.co/datasets/evalplus/humanevalplus"}
+  - {id: mbpp-full, name: "MBPP (full)", split: "full / test", N: 500, method: hf-size,
+     source_url: "https://huggingface.co/datasets/google-research-datasets/mbpp"}
+  - {id: mbpp-sanitized, name: "MBPP (sanitized)", split: "sanitized / test", N: 257, method: hf-size,
+     source_url: "https://huggingface.co/datasets/google-research-datasets/mbpp"}
+  - {id: gpqa-diamond, name: "GPQA Diamond", split: "diamond subset", N: 198, method: paper,
+     source_url: "https://arxiv.org/abs/2311.12022", note: "Section 2.3 and Table 2 of arXiv:2311.12022v1"}
+  - {id: gpqa-main, name: "GPQA (main)", split: "main set", N: 448, method: paper,
+     source_url: "https://arxiv.org/abs/2311.12022", note: "Section 2.3 and Table 2"}
+  - {id: gpqa-extended, name: "GPQA Extended", split: "extended set", N: 546, method: paper,
+     source_url: "https://arxiv.org/abs/2311.12022", note: "Section 2.3 and Table 2"}
+  - {id: math-500, name: "MATH-500", split: "test", N: 500, method: hf-size,
+     source_url: "https://huggingface.co/datasets/HuggingFaceH4/MATH-500"}
+  - {id: gsm8k, name: "GSM8K", split: "main / test", N: 1319, method: hf-size,
+     source_url: "https://huggingface.co/datasets/openai/gsm8k"}
+  - {id: swe-bench-verified, name: "SWE-bench Verified", split: "test", N: 500, method: hf-size,
+     source_url: "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified"}
+  - {id: swe-bench-lite, name: "SWE-bench Lite", split: "test", N: 300, method: hf-size,
+     source_url: "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite"}
+  - {id: arc-challenge, name: "ARC-Challenge", split: "ARC-Challenge / test", N: 1172, method: hf-size,
+     source_url: "https://huggingface.co/datasets/allenai/ai2_arc"}
+  - {id: arc-easy, name: "ARC-Easy", split: "ARC-Easy / test", N: 2376, method: hf-size,
+     source_url: "https://huggingface.co/datasets/allenai/ai2_arc"}
+  - {id: mmlu, name: "MMLU", split: "all / test", N: 14042, method: hf-size,
+     source_url: "https://huggingface.co/datasets/cais/mmlu"}
+  - {id: mmlu-pro, name: "MMLU-Pro", split: "test", N: 12032, method: hf-size,
+     source_url: "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro"}
+  - {id: hellaswag, name: "HellaSwag", split: "validation", N: 10042, method: hf-size,
+     source_url: "https://huggingface.co/datasets/Rowan/hellaswag", note: "validation is the split usually reported; test (10,003) has no public labels"}
+  - {id: winogrande, name: "WinoGrande", split: "validation", N: 1267, method: hf-size,
+     source_url: "https://huggingface.co/datasets/allenai/winogrande", note: "same validation set in every size config"}
+  - {id: truthfulqa, name: "TruthfulQA", split: "validation (generation and multiple_choice)", N: 817, method: hf-size,
+     source_url: "https://huggingface.co/datasets/truthfulqa/truthful_qa"}
+  - {id: ifeval, name: "IFEval", split: "train (the only split)", N: 541, method: hf-size,
+     source_url: "https://huggingface.co/datasets/google/IFEval"}
+  - {id: boolq, name: "BoolQ", split: "validation", N: 3270, method: hf-size,
+     source_url: "https://huggingface.co/datasets/google/boolq"}
+  - {id: commonsenseqa, name: "CommonsenseQA", split: "validation", N: 1221, method: hf-size,
+     source_url: "https://huggingface.co/datasets/tau/commonsense_qa"}

@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# Monthly impact snapshot (inactive until the repository is public and the owner enables it).
+# Commits tools/impact/impact.csv and DASHBOARD.md through a pull request created by the owner;
+# this template only uploads them as an artifact.
+name: impact
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/impact/impact.py --package sixitem --repo ${{ github.repository }} --arxiv "${{ vars.SIXITEM_ARXIV_ID }}" --doi "10.48550/arXiv.${{ vars.SIXITEM_ARXIV_ID }}" --software-doi "${{ vars.SIXITEM_ZENODO_DOI }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: impact
+          path: tools/impact/

@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# At release, replace the single author entry with one entry per person
+# (family-names, given-names, orcid, affiliation) and run tools/fill_placeholders.py.
+cff-version: 1.2.0
+message: "If you use sixitem, please cite the paper below (preferred) and, for a specific version, this software record."
+type: software
+title: "sixitem: exact checks for benchmark comparisons from reported accuracies"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/mahmoudsajjadi/sixitem"
+url: "https://mahmoudsajjadi.github.io/sixitem"
+authors:
+  - name: "Sajjadi Mohammadabadi, Seyed Mahmoud"
+    email: "mahmoud.sajjadi@unr.edu"
+keywords:
+  - statistics
+  - McNemar test
+  - paired comparison
+  - partial identification
+  - benchmark evaluation
+  - large language models
+preferred-citation:
+  type: article
+  title: "The Six-Item Rule: What Reported Accuracies Can and Cannot Tell Us About Significance in LLM Benchmarks"
+  authors:
+    - name: "Sajjadi Mohammadabadi, Seyed Mahmoud"
+  journal: "Preprint, under review at Machine Learning"
+  year: "2026"
+  url: "https://github.com/mahmoudsajjadi/sixitem"

@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: MIT
+# Builds the documentation (strict) with the calculator under /calculator and deploys to
+# GitHub Pages. Inactive until the repository is public and Pages is enabled by the owner.
+name: docs
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SIXITEM_DOCS_URL: ${{ vars.SIXITEM_DOCS_URL }}
+      SIXITEM_REPO_URL: ${{ vars.SIXITEM_REPO_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install mkdocs mkdocs-material "mkdocstrings[python]" matplotlib ./python
+      - run: python docs/scripts/make_figures.py
+      - run: python tools/build_docs.py --site site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

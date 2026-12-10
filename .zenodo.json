@@ -1,0 +1,16 @@
+{
+  "title": "sixitem: exact checks for benchmark comparisons from reported accuracies",
+  "upload_type": "software",
+  "description": "Python package, command-line tool and static web calculator implementing the six-item rule: sharp exact McNemar p-value bounds, verdicts (Impossible, Undetermined, Guaranteed), allowable reverse wins and tipping-point correlations from reported marginal accuracies on a common benchmark item set, with rounding, avg@R, pass@k, multiplicity and pooling extensions.",
+  "creators": [
+    {"name": "Sajjadi Mohammadabadi, Seyed Mahmoud"}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["statistics", "McNemar test", "paired comparison", "partial identification", "benchmark evaluation", "large language models"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/mahmoudsajjadi/sixitem", "relation": "isSupplementTo", "resource_type": "publication-article"},
+    {"identifier": "arXiv:pending", "relation": "isSupplementTo", "resource_type": "publication-preprint"}
+  ],
+  "version": "0.1.0"
+}

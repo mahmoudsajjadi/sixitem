@@ -1,0 +1,7 @@
+prior,family_relation,n_pairs,n_models,q05,q10,q25,q50,q75,q90,q95,revision,built
+swe-bench-verified,cross_family,152,35,-0.001703,0.049386,0.099408,0.290369,0.433745,0.473292,0.499727,40f164d,2026-11-24
+swe-bench-verified,same_family,58,35,0.037729,0.105713,0.19906,0.435644,0.493719,0.528144,0.542651,40f164d,2026-11-24
+swe-bench-lite,cross_family,108,35,-0.015121,0.024132,0.096595,0.232257,0.414357,0.478414,0.516056,40f164d,2026-11-24
+swe-bench-lite,same_family,80,35,0.094255,0.109352,0.236295,0.441191,0.521301,0.574448,0.602357,40f164d,2026-11-24
+arc-challenge,cross_family,219,23,0.483821,0.50371,0.542997,0.58688,0.625433,0.660206,0.684477,per-model run timestamps and SHA-256 in artifacts/audit_a_noncoding/manifest.json,2026-11-24
+arc-challenge,same_family,34,23,0.524555,0.541182,0.575004,0.641432,0.661908,0.70408,0.73749,per-model run timestamps and SHA-256 in artifacts/audit_a_noncoding/manifest.json,2026-11-24

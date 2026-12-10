@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: MIT
+# Composite action: six-item-rule audit of adjacent leaderboard ranks.
+# Syntax checked against GitHub's "Metadata syntax for GitHub Actions" (2026-11-24):
+# runs.using: composite, every run step declares shell, inputs read via ${{ inputs.<id> }}.
+name: six-item rule leaderboard audit
+description: Classify adjacent leaderboard gaps as Impossible, Undetermined or Guaranteed from reported scores.
+branding:
+  icon: check-square
+  color: blue
+inputs:
+  scores-file:
+    description: CSV with columns model,score (printed percentages or item counts)
+    required: true
+  N:
+    description: Number of benchmark items (or leave empty and set bench)
+    required: false
+    default: ""
+  bench:
+    description: Benchmark id from the sixitem registry (sets N)
+    required: false
+    default: ""
+  alpha:
+    description: Two-sided significance level
+    required: false
+    default: "0.05"
+  J:
+    description: Bonferroni over J comparisons; "auto" uses the number of adjacent pairs; empty for none
+    required: false
+    default: ""
+  fail-on:
+    description: '"impossible" fails the step when any adjacent gap is Impossible; "none" never fails'
+    required: false
+    default: none
+  sixitem-version:
+    description: pip requirement for sixitem
+    required: false
+    default: sixitem
+  comment-on-pr:
+    description: '"true" posts the report as a PR comment with gh (needs pull-requests: write); off by default'
+    required: false
+    default: "false"
+outputs:
+  report:
+    description: Path of the Markdown report
+    value: ${{ steps.audit.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - name: Install sixitem
+      shell: bash
+      run: python -m pip install --quiet "${{ inputs.sixitem-version }}"
+    - name: Audit adjacent ranks
+      id: audit
+      shell: bash
+      env:
+        SCORES: ${{ inputs.scores-file }}
+        N_ITEMS: ${{ inputs.N }}
+        BENCH: ${{ inputs.bench }}
+        ALPHA: ${{ inputs.alpha }}
+        J: ${{ inputs.J }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        args=("$SCORES" --alpha "$ALPHA" --format md --out sixitem-report.md)
+        if [ -n "$BENCH" ]; then args+=(--bench "$BENCH"); else args+=(--N "$N_ITEMS"); fi
+        if [ -n "$J" ]; then args+=(--J "$J"); fi
+        if [ "$FAIL_ON" = "impossible" ]; then args+=(--fail-on impossible); fi
+        set +e
+        sixitem leaderboard "${args[@]}"
+        code=$?
+        set -e
+        cat sixitem-report.md >> "$GITHUB_STEP_SUMMARY"
+        echo "report=sixitem-report.md" >> "$GITHUB_OUTPUT"
+        exit $code
+    - name: Comment on the pull request
+      if: ${{ inputs.comment-on-pr == 'true' && github.event_name == 'pull_request' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ github.event.pull_request.number }}
+      run: gh pr comment "$PR" --body-file sixitem-report.md

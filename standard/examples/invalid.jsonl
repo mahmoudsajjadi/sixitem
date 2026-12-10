@@ -1,0 +1,5 @@
+{"benchmark_id": "swe-bench-verified", "benchmark_version": "c104f840cc", "run_id": "2026-11-01-default", "item_id": "x", "system_id": "m", "score": 1.5, "run_index": 0}
+{"benchmark_id": "swe-bench-verified", "benchmark_version": "c104f840cc", "run_id": "2026-11-01-default", "item_id": "y", "system_id": "m", "score": 1, "run_index": -1}
+{"benchmark_id": "b", "item_id": "z", "run_id": "r", "system_id": "m", "score": 1, "run_index": 0}
+{"benchmark_id": "swe-bench-verified", "benchmark_version": "c104f840cc", "run_id": "2026-11-01-default", "item_id": "w", "system_id": "m", "score": 1, "run_index": 0, "extra": true}
+{"benchmark_id": "swe-bench-verified", "benchmark_version": "c104f840cc", "run_id": "2026-11-01-default", "item_id": "v", "system_id": "m", "score": true, "run_index": 0}

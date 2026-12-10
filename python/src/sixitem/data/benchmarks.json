@@ -1,0 +1,92 @@
+{
+  "benchmarks": [
+    {
+      "id": "aime-2024",
+      "name": "AIME 2024",
+      "N": 30,
+      "source_url_or_note": "Paper, Table 3 (AIME single year) and Audit B (Appendix B)",
+      "aliases": [
+        "aime",
+        "aime24"
+      ]
+    },
+    {
+      "id": "aime-2024-2025",
+      "name": "AIME 2024 + 2025",
+      "N": 60,
+      "source_url_or_note": "Paper, Table 3 (AIME two years) and Figure 1B",
+      "aliases": [
+        "aime-two-year",
+        "aime24-25"
+      ]
+    },
+    {
+      "id": "humaneval",
+      "name": "HumanEval",
+      "N": 164,
+      "source_url_or_note": "Paper, Table 3 and Audit B (Appendix B)",
+      "aliases": [
+        "human-eval"
+      ]
+    },
+    {
+      "id": "gpqa-diamond",
+      "name": "GPQA-Diamond",
+      "N": 198,
+      "source_url_or_note": "Paper, Tables 2-3 and Audit B (Appendix B)",
+      "aliases": [
+        "gpqa",
+        "gpqa-d"
+      ]
+    },
+    {
+      "id": "swe-bench-verified",
+      "name": "SWE-bench Verified",
+      "N": 500,
+      "source_url_or_note": "Paper, worked example (Section 1), Table 3 and Audit A (Section 7.1)",
+      "aliases": [
+        "swe-bench-v",
+        "swebench-verified",
+        "swe-v"
+      ]
+    },
+    {
+      "id": "swe-bench-lite",
+      "name": "SWE-bench Lite",
+      "N": 300,
+      "source_url_or_note": "Paper, Audit A (Section 7.1)",
+      "aliases": [
+        "swebench-lite",
+        "swe-lite"
+      ]
+    },
+    {
+      "id": "math-500",
+      "name": "MATH-500",
+      "N": 500,
+      "source_url_or_note": "Paper, Table 3 and Audit B (Appendix B)",
+      "aliases": [
+        "math500"
+      ]
+    },
+    {
+      "id": "gsm8k",
+      "name": "GSM8K (test)",
+      "N": 1319,
+      "source_url_or_note": "Paper, Table 3",
+      "aliases": [
+        "gsm-8k"
+      ]
+    },
+    {
+      "id": "arc-challenge",
+      "name": "ARC-Challenge (test)",
+      "N": 1172,
+      "source_url_or_note": "Paper, Audit A non-coding panel (Section 7.1)",
+      "aliases": [
+        "arc-c",
+        "arc_challenge"
+      ]
+    }
+  ]
+}

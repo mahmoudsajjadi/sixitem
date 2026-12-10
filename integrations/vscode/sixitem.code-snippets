@@ -1,0 +1,32 @@
+{
+  "Six-item rule sentence": {
+    "prefix": "sixitem",
+    "scope": "latex,markdown",
+    "description": "Standard sentence for a benchmark comparison (fill the values from `sixitem check ... --latex`)",
+    "body": [
+      "On ${1:SWE-bench Verified} (\\$N=${2:500}\\$), \\$${3:72.0}\\\\%\\$ vs.\\\\ \\$${4:70.0}\\\\%\\$ (\\$k=${5:10}\\$ net items) is \\\\textsc{${6|Impossible,Undetermined,Guaranteed|}} at \\$\\\\alpha=0.05\\$: the exact McNemar \\$p\\$ lies in \\$[${7:0.0020}, ${8:0.597}]\\$ \\\\citep{sixitem}."
+    ]
+  },
+  "Six-item report card (Markdown)": {
+    "prefix": "sixitem-card",
+    "scope": "markdown",
+    "description": "Significance section template (standard/EVAL_REPORT_CARD.md)",
+    "body": [
+      "| Field | Value |",
+      "|---|---|",
+      "| Benchmark and version | ${1} |",
+      "| Items N; runs per item R | ${2}; ${3:1} |",
+      "| Scores | a = ${4}, b = ${5}; net items k = ${6} |",
+      "| Paired test | ${7:exact McNemar} |",
+      "| Overlap count n01 | ${8} |",
+      "| Result | ${9} |",
+      "| Item log | ${10:link} |"
+    ]
+  },
+  "Cite the six-item rule": {
+    "prefix": "citesixitem",
+    "scope": "latex",
+    "description": "Citation command for the six-item rule",
+    "body": ["\\\\citep{sixitem}"]
+  }
+}

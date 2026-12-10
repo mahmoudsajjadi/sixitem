@@ -1,0 +1,1396 @@
+{
+ "description": "Closed-form claims and numeric examples of the paper with the public-API expression that must reproduce them at the paper's displayed precision. Checked by tools/check_parity.py.",
+ "sources": {
+  "numbers.tex": "scripts/generate_numbers_and_figs.py",
+  "audit_*.tex": "scripts/run_audit_*.py",
+  "sim_numbers.tex": "scripts/run_avg_r_illusion.py"
+ },
+ "entries": [
+  {
+   "id": "floor_exact_0.05",
+   "macro": null,
+   "paper": "6",
+   "fmt": "int",
+   "expr": "s.floors(0.05).exact",
+   "location": "Theorem 1 (eqs. 7-8)",
+   "requires": null
+  },
+  {
+   "id": "floor_mid_0.05",
+   "macro": null,
+   "paper": "5",
+   "fmt": "int",
+   "expr": "s.floors(0.05).mid",
+   "location": "Theorem 1 (eqs. 7-8)",
+   "requires": null
+  },
+  {
+   "id": "floor_U_0.05",
+   "macro": null,
+   "paper": "4",
+   "fmt": "int",
+   "expr": "s.floors(0.05).U",
+   "location": "Theorem 1 (eqs. 7-8)",
+   "requires": null
+  },
+  {
+   "id": "floor_CC_0.05",
+   "macro": null,
+   "paper": "6",
+   "fmt": "int",
+   "expr": "s.floors(0.05).CC",
+   "location": "Theorem 1 (eqs. 7-8)",
+   "requires": null
+  },
+  {
+   "id": "floor_exact_0.01",
+   "macro": null,
+   "paper": "8",
+   "fmt": "int",
+   "expr": "s.floors(0.01).exact",
+   "location": "Theorem 1 (eqs. 7-8)",
+   "requires": null
+  },
+  {
+   "id": "floor_mid_0.01",
+   "macro": null,
+   "paper": "7",
+   "fmt": "int",
+   "expr": "s.floors(0.01).mid",
+   "location": "Theorem 1 (eqs. 7-8)",
+   "requires": null
+  },
+  {
+   "id": "floor_U_0.01",
+   "macro": null,
+   "paper": "7",
+   "fmt": "int",
+   "expr": "s.floors(0.01).U",
+   "location": "Theorem 1 (eqs. 7-8)",
+   "requires": null
+  },
+  {
+   "id": "floor_CC_0.01",
+   "macro": null,
+   "paper": "9",
+   "fmt": "int",
+   "expr": "s.floors(0.01).CC",
+   "location": "Theorem 1 (eqs. 7-8)",
+   "requires": null
+  },
+  {
+   "id": "bonferroni_J10",
+   "macro": null,
+   "paper": "9",
+   "fmt": "int",
+   "expr": "s.bonferroni_floor(10)",
+   "location": "Theorem 1 (eq. 9); Sec. 7.1 for J=595",
+   "requires": null
+  },
+  {
+   "id": "bonferroni_J100",
+   "macro": null,
+   "paper": "12",
+   "fmt": "int",
+   "expr": "s.bonferroni_floor(100)",
+   "location": "Theorem 1 (eq. 9); Sec. 7.1 for J=595",
+   "requires": null
+  },
+  {
+   "id": "bonferroni_J595",
+   "macro": null,
+   "paper": "15",
+   "fmt": "int",
+   "expr": "s.bonferroni_floor(595)",
+   "location": "Theorem 1 (eq. 9); Sec. 7.1 for J=595",
+   "requires": null
+  },
+  {
+   "id": "nmin_0.05",
+   "macro": null,
+   "paper": "120",
+   "fmt": "int",
+   "expr": "s.n_min(0.05)",
+   "location": "Corollary 3",
+   "requires": null
+  },
+  {
+   "id": "nmin_0.10",
+   "macro": null,
+   "paper": "60",
+   "fmt": "int",
+   "expr": "s.n_min(0.10)",
+   "location": "Corollary 3",
+   "requires": null
+  },
+  {
+   "id": "onesided_exact",
+   "macro": null,
+   "paper": "5",
+   "fmt": "int",
+   "expr": "s.min_k(0.10, 'exact')",
+   "location": "Remark 3: one-sided 0.05 equals two-sided 0.10",
+   "requires": null
+  },
+  {
+   "id": "onesided_mid",
+   "macro": null,
+   "paper": "4",
+   "fmt": "int",
+   "expr": "s.min_k(0.10, 'midp')",
+   "location": "Remark 3 (one-sided mid-p)",
+   "requires": null
+  },
+  {
+   "id": "worked_k",
+   "macro": null,
+   "paper": "10",
+   "fmt": "int",
+   "expr": "s.check_counts(500, 360, 350).k",
+   "location": "Sec. 1 worked example",
+   "requires": null
+  },
+  {
+   "id": "worked_mmax",
+   "macro": null,
+   "paper": "140",
+   "fmt": "int",
+   "expr": "s.check_counts(500, 360, 350).m_max",
+   "location": "Sec. 1 worked example",
+   "requires": null
+  },
+  {
+   "id": "worked_plower",
+   "macro": null,
+   "paper": "0.0020",
+   "fmt": ".4f",
+   "expr": "s.check_counts(500, 360, 350).p_lower",
+   "location": "Sec. 1 worked example (2^(1-10))",
+   "requires": null
+  },
+  {
+   "id": "worked_plower_exact",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s.p_exact_fraction(10, 0) == Fraction(1, 512)",
+   "location": "Corollary 2",
+   "requires": null
+  },
+  {
+   "id": "worked_pupper",
+   "macro": "\\sweTenPupper",
+   "paper": "0.597",
+   "fmt": ".3f",
+   "expr": "s.check_counts(500, 360, 350).p_upper",
+   "location": "Sec. 1 worked example",
+   "requires": null
+  },
+  {
+   "id": "worked_mcrit",
+   "macro": "\\sweTenMcrit",
+   "paper": "5",
+   "fmt": "int",
+   "expr": "s.check_counts(500, 360, 350).m_crit",
+   "location": "Sec. 1 worked example",
+   "requires": null
+  },
+  {
+   "id": "worked_phistar",
+   "macro": "\\sweTenPhi",
+   "paper": "0.904",
+   "fmt": ".3f",
+   "expr": "s.check_counts(500, 360, 350).phi_star",
+   "location": "Sec. 1 worked example",
+   "requires": null
+  },
+  {
+   "id": "worked_phimax",
+   "macro": null,
+   "paper": "0.953",
+   "fmt": ".3f",
+   "expr": "s.check_counts(500, 360, 350).phi_max",
+   "location": "Sec. 1 worked example",
+   "requires": null
+  },
+  {
+   "id": "worked_se_min",
+   "macro": "\\sweTenSEmin",
+   "paper": "0.63",
+   "fmt": ".2f",
+   "expr": "s.check_counts(500, 360, 350).se_range_pp[0]",
+   "location": "Sec. 1; Corollary 6",
+   "requires": null
+  },
+  {
+   "id": "worked_se_max",
+   "macro": "\\sweTenSEmax",
+   "paper": "3.41",
+   "fmt": ".2f",
+   "expr": "s.check_counts(500, 360, 350).se_range_pp[1]",
+   "location": "Sec. 1; Corollary 6",
+   "requires": null
+  },
+  {
+   "id": "pE_15_18",
+   "macro": "\\mcritFifteenPex",
+   "paper": "0.0489",
+   "fmt": ".4f",
+   "expr": "s.p_exact(15, 18)",
+   "location": "Table 2 boundary",
+   "requires": null
+  },
+  {
+   "id": "pE_15_19",
+   "macro": "\\mcritFifteenPnext",
+   "paper": "0.0534",
+   "fmt": ".4f",
+   "expr": "s.p_exact(15, 19)",
+   "location": "Table 2 boundary",
+   "requires": null
+  },
+  {
+   "id": "mcrit_15",
+   "macro": "\\sweFifteenMcrit",
+   "paper": "18",
+   "fmt": "int",
+   "expr": "s.m_crit(15)",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_30_24_18_k",
+   "macro": null,
+   "paper": "6",
+   "fmt": "int",
+   "expr": "s.check_counts(30, 24, 18).k",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_30_24_18_mmax",
+   "macro": null,
+   "paper": "6",
+   "fmt": "int",
+   "expr": "s.check_counts(30, 24, 18).m_max",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_30_24_18_mcrit",
+   "macro": null,
+   "paper": "0",
+   "fmt": "int",
+   "expr": "s.check_counts(30, 24, 18).m_crit",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_30_24_18_Dcrit",
+   "macro": null,
+   "paper": "6",
+   "fmt": "int",
+   "expr": "s.check_counts(30, 24, 18).k + 2 * s.check_counts(30, 24, 18).m_crit",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_30_24_18_phistar",
+   "macro": null,
+   "paper": "0.612",
+   "fmt": ".3f",
+   "expr": "s.check_counts(30, 24, 18).phi_star",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_30_24_18_phimax",
+   "macro": null,
+   "paper": "0.612",
+   "fmt": ".3f",
+   "expr": "s.check_counts(30, 24, 18).phi_max",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_198_150_142_k",
+   "macro": null,
+   "paper": "8",
+   "fmt": "int",
+   "expr": "s.check_counts(198, 150, 142).k",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_198_150_142_mmax",
+   "macro": null,
+   "paper": "48",
+   "fmt": "int",
+   "expr": "s.check_counts(198, 150, 142).m_max",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_198_150_142_mcrit",
+   "macro": null,
+   "paper": "2",
+   "fmt": "int",
+   "expr": "s.check_counts(198, 150, 142).m_crit",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_198_150_142_Dcrit",
+   "macro": null,
+   "paper": "12",
+   "fmt": "int",
+   "expr": "s.check_counts(198, 150, 142).k + 2 * s.check_counts(198, 150, 142).m_crit",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_198_150_142_phistar",
+   "macro": "\\gpqaEightPhi",
+   "paper": "0.848",
+   "fmt": ".3f",
+   "expr": "s.check_counts(198, 150, 142).phi_star",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_198_150_142_phimax",
+   "macro": null,
+   "paper": "0.901",
+   "fmt": ".3f",
+   "expr": "s.check_counts(198, 150, 142).phi_max",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_198_150_140_k",
+   "macro": null,
+   "paper": "10",
+   "fmt": "int",
+   "expr": "s.check_counts(198, 150, 140).k",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_198_150_140_mmax",
+   "macro": null,
+   "paper": "48",
+   "fmt": "int",
+   "expr": "s.check_counts(198, 150, 140).m_max",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_198_150_140_mcrit",
+   "macro": null,
+   "paper": "5",
+   "fmt": "int",
+   "expr": "s.check_counts(198, 150, 140).m_crit",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_198_150_140_Dcrit",
+   "macro": null,
+   "paper": "20",
+   "fmt": "int",
+   "expr": "s.check_counts(198, 150, 140).k + 2 * s.check_counts(198, 150, 140).m_crit",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_198_150_140_phistar",
+   "macro": null,
+   "paper": "0.749",
+   "fmt": ".3f",
+   "expr": "s.check_counts(198, 150, 140).phi_star",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_198_150_140_phimax",
+   "macro": null,
+   "paper": "0.879",
+   "fmt": ".3f",
+   "expr": "s.check_counts(198, 150, 140).phi_max",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_500_360_350_k",
+   "macro": null,
+   "paper": "10",
+   "fmt": "int",
+   "expr": "s.check_counts(500, 360, 350).k",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_500_360_350_mmax",
+   "macro": null,
+   "paper": "140",
+   "fmt": "int",
+   "expr": "s.check_counts(500, 360, 350).m_max",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_500_360_350_mcrit",
+   "macro": null,
+   "paper": "5",
+   "fmt": "int",
+   "expr": "s.check_counts(500, 360, 350).m_crit",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_500_360_350_Dcrit",
+   "macro": null,
+   "paper": "20",
+   "fmt": "int",
+   "expr": "s.check_counts(500, 360, 350).k + 2 * s.check_counts(500, 360, 350).m_crit",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_500_360_350_phistar",
+   "macro": "\\sweTenPhi",
+   "paper": "0.904",
+   "fmt": ".3f",
+   "expr": "s.check_counts(500, 360, 350).phi_star",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_500_360_350_phimax",
+   "macro": null,
+   "paper": "0.953",
+   "fmt": ".3f",
+   "expr": "s.check_counts(500, 360, 350).phi_max",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_500_365_350_k",
+   "macro": null,
+   "paper": "15",
+   "fmt": "int",
+   "expr": "s.check_counts(500, 365, 350).k",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_500_365_350_mmax",
+   "macro": null,
+   "paper": "135",
+   "fmt": "int",
+   "expr": "s.check_counts(500, 365, 350).m_max",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_500_365_350_mcrit",
+   "macro": null,
+   "paper": "18",
+   "fmt": "int",
+   "expr": "s.check_counts(500, 365, 350).m_crit",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_500_365_350_Dcrit",
+   "macro": null,
+   "paper": "51",
+   "fmt": "int",
+   "expr": "s.check_counts(500, 365, 350).k + 2 * s.check_counts(500, 365, 350).m_crit",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_500_365_350_phistar",
+   "macro": "\\sweFifteenPhi",
+   "paper": "0.752",
+   "fmt": ".3f",
+   "expr": "s.check_counts(500, 365, 350).phi_star",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "table2_500_365_350_phimax",
+   "macro": null,
+   "paper": "0.929",
+   "fmt": ".3f",
+   "expr": "s.check_counts(500, 365, 350).phi_max",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "gpqa8_mcrit",
+   "macro": "\\gpqaEightMcrit",
+   "paper": "2",
+   "fmt": "int",
+   "expr": "s.check_counts(198, 150, 142).m_crit",
+   "location": "Table 2",
+   "requires": null
+  },
+  {
+   "id": "t3_30_exact",
+   "macro": "\\aimeFloorOne",
+   "paper": "20.00",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.floors().exact, 30)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_30_mid",
+   "macro": "\\aimeMidFloorOne",
+   "paper": "16.67",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.floors().mid, 30)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_30_J10",
+   "macro": "\\aimeMultTenFloor",
+   "paper": "30.00",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.bonferroni_floor(10), 30)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_30_avg16",
+   "macro": "\\aimeFloorSixteen",
+   "paper": "1.25",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.signflip_floor(30, 16).K, 30 * 16)",
+   "location": "Table 3 (Corollary 4)",
+   "requires": null
+  },
+  {
+   "id": "t3_30_guarFifty",
+   "macro": "\\aimeGuarFifty",
+   "paper": "35.50",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(30, 0.5)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_30_guarEighty",
+   "macro": "\\aimeGuarEighty",
+   "paper": "22.46",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(30, 0.8)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_30_guarNinety",
+   "macro": "\\aimeGuarNinety",
+   "paper": "15.88",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(30, 0.9)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_60_exact",
+   "macro": "\\aimeSixtyFloorOne",
+   "paper": "10.00",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.floors().exact, 60)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_60_mid",
+   "macro": "\\aimeSixtyMidFloorOne",
+   "paper": "8.33",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.floors().mid, 60)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_60_J10",
+   "macro": "\\aimeSixtyMultTenFloor",
+   "paper": "15.00",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.bonferroni_floor(10), 60)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_60_avg16",
+   "macro": "\\aimeSixtyFloorSixteen",
+   "paper": "0.63",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.signflip_floor(60, 16).K, 60 * 16)",
+   "location": "Table 3 (Corollary 4)",
+   "requires": null
+  },
+  {
+   "id": "t3_60_guarFifty",
+   "macro": "\\aimeSixtyGuarFifty",
+   "paper": "25.21",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(60, 0.5)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_60_guarEighty",
+   "macro": "\\aimeSixtyGuarEighty",
+   "paper": "15.94",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(60, 0.8)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_60_guarNinety",
+   "macro": "\\aimeSixtyGuarNinety",
+   "paper": "11.27",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(60, 0.9)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_164_exact",
+   "macro": "\\heFloorOne",
+   "paper": "3.66",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.floors().exact, 164)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_164_mid",
+   "macro": "\\heMidFloorOne",
+   "paper": "3.05",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.floors().mid, 164)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_164_J10",
+   "macro": "\\heMultTenFloor",
+   "paper": "5.49",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.bonferroni_floor(10), 164)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_164_avg16",
+   "macro": "\\heFloorSixteen",
+   "paper": "0.23",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.signflip_floor(164, 16).K, 164 * 16)",
+   "location": "Table 3 (Corollary 4)",
+   "requires": null
+  },
+  {
+   "id": "t3_164_guarFifty",
+   "macro": "\\heGuarFifty",
+   "paper": "15.28",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(164, 0.5)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_164_guarEighty",
+   "macro": "\\heGuarEighty",
+   "paper": "9.67",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(164, 0.8)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_164_guarNinety",
+   "macro": "\\heGuarNinety",
+   "paper": "6.84",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(164, 0.9)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_198_exact",
+   "macro": "\\gpqaFloorOne",
+   "paper": "3.03",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.floors().exact, 198)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_198_mid",
+   "macro": "\\gpqaMidFloorOne",
+   "paper": "2.53",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.floors().mid, 198)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_198_J10",
+   "macro": "\\gpqaMultTenFloor",
+   "paper": "4.55",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.bonferroni_floor(10), 198)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_198_avg16",
+   "macro": "\\gpqaFloorSixteen",
+   "paper": "0.19",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.signflip_floor(198, 16).K, 198 * 16)",
+   "location": "Table 3 (Corollary 4)",
+   "requires": null
+  },
+  {
+   "id": "t3_198_guarFifty",
+   "macro": "\\gpqaGuarFifty",
+   "paper": "13.91",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(198, 0.5)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_198_guarEighty",
+   "macro": "\\gpqaGuarEighty",
+   "paper": "8.80",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(198, 0.8)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_198_guarNinety",
+   "macro": "\\gpqaGuarNinety",
+   "paper": "6.22",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(198, 0.9)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_500_exact",
+   "macro": "\\sweFloorOne",
+   "paper": "1.20",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.floors().exact, 500)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_500_mid",
+   "macro": "\\sweMidFloorOne",
+   "paper": "1.00",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.floors().mid, 500)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_500_J10",
+   "macro": "\\sweMultTenFloor",
+   "paper": "1.80",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.bonferroni_floor(10), 500)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_500_avg16",
+   "macro": "\\sweFloorSixteen",
+   "paper": "0.08",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.signflip_floor(500, 16).K, 500 * 16)",
+   "location": "Table 3 (Corollary 4)",
+   "requires": null
+  },
+  {
+   "id": "t3_500_guarFifty",
+   "macro": "\\sweGuarFifty",
+   "paper": "8.76",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(500, 0.5)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_500_guarEighty",
+   "macro": "\\sweGuarEighty",
+   "paper": "5.54",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(500, 0.8)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_500_guarNinety",
+   "macro": "\\sweGuarNinety",
+   "paper": "3.92",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(500, 0.9)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_1319_exact",
+   "macro": "\\gsmFloorOne",
+   "paper": "0.45",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.floors().exact, 1319)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_1319_mid",
+   "macro": "\\gsmMidFloorOne",
+   "paper": "0.38",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.floors().mid, 1319)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_1319_J10",
+   "macro": "\\gsmMultTenFloor",
+   "paper": "0.68",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.bonferroni_floor(10), 1319)",
+   "location": "Table 3",
+   "requires": null
+  },
+  {
+   "id": "t3_1319_avg16",
+   "macro": "\\gsmFloorSixteen",
+   "paper": "0.03",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.signflip_floor(1319, 16).K, 1319 * 16)",
+   "location": "Table 3 (Corollary 4)",
+   "requires": null
+  },
+  {
+   "id": "t3_1319_guarFifty",
+   "macro": "\\gsmGuarFifty",
+   "paper": "5.40",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(1319, 0.5)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_1319_guarEighty",
+   "macro": "\\gsmGuarEighty",
+   "paper": "3.41",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(1319, 0.8)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_1319_guarNinety",
+   "macro": "\\gsmGuarNinety",
+   "paper": "2.41",
+   "fmt": ".2f",
+   "expr": "s.guarantee_threshold(1319, 0.9)",
+   "location": "Table 3 (Theorem 2b)",
+   "requires": null
+  },
+  {
+   "id": "t3_30_avg64",
+   "macro": "\\aimeFloorSixtyFour",
+   "paper": "0.31",
+   "fmt": "half_up2",
+   "expr": "Fraction(100 * s.signflip_floor(30, 64).K, 30 * 64)",
+   "location": "Sec. 5 (Corollary 4)",
+   "requires": null
+  },
+  {
+   "id": "Kt_4_for_5_to_2000",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "all(s.t_grid_floor(n).K == 4 for n in range(5, 2001))",
+   "location": "Theorem 2(a)",
+   "requires": null
+  },
+  {
+   "id": "cap_500_0.75_k",
+   "macro": "\\sweCorrKSeventyFive",
+   "paper": "16",
+   "fmt": "int",
+   "expr": "s.min_k_under_cap(500, 0.70, 0.75).k_min",
+   "location": "Proposition 3; worked example",
+   "requires": null
+  },
+  {
+   "id": "cap_500_0.75_pp",
+   "macro": "\\sweCorrFloorSeventyFive",
+   "paper": "3.20",
+   "fmt": ".2f",
+   "expr": "s.min_k_under_cap(500, 0.70, 0.75).delta_min_pp",
+   "location": "Proposition 3",
+   "requires": null
+  },
+  {
+   "id": "cap_500_0.65_k",
+   "macro": "\\sweCorrKSixtyFive",
+   "paper": "18",
+   "fmt": "int",
+   "expr": "s.min_k_under_cap(500, 0.70, 0.65).k_min",
+   "location": "Proposition 3; worked example",
+   "requires": null
+  },
+  {
+   "id": "cap_500_0.65_pp",
+   "macro": "\\sweCorrFloorSixtyFive",
+   "paper": "3.60",
+   "fmt": ".2f",
+   "expr": "s.min_k_under_cap(500, 0.70, 0.65).delta_min_pp",
+   "location": "Proposition 3",
+   "requires": null
+  },
+  {
+   "id": "cap_500_0.47_k",
+   "macro": "\\sweCorrKFiftyFive",
+   "paper": "22",
+   "fmt": "int",
+   "expr": "s.min_k_under_cap(500, 0.70, 0.47).k_min",
+   "location": "Proposition 3; worked example",
+   "requires": null
+  },
+  {
+   "id": "cap_500_0.47_pp",
+   "macro": "\\sweCorrFloorFiftyFive",
+   "paper": "4.40",
+   "fmt": ".2f",
+   "expr": "s.min_k_under_cap(500, 0.70, 0.47).delta_min_pp",
+   "location": "Proposition 3",
+   "requires": null
+  },
+  {
+   "id": "cap_198_0.75_k",
+   "macro": "\\gpqaCorrKSeventyFive",
+   "paper": "11",
+   "fmt": "int",
+   "expr": "s.min_k_under_cap(198, 0.70, 0.75).k_min",
+   "location": "Proposition 3; worked example",
+   "requires": null
+  },
+  {
+   "id": "cap_198_0.75_pp",
+   "macro": "\\gpqaCorrFloorSeventyFive",
+   "paper": "5.56",
+   "fmt": ".2f",
+   "expr": "s.min_k_under_cap(198, 0.70, 0.75).delta_min_pp",
+   "location": "Proposition 3",
+   "requires": null
+  },
+  {
+   "id": "cap_198_0.65_k",
+   "macro": "\\gpqaCorrKSixtyFive",
+   "paper": "12",
+   "fmt": "int",
+   "expr": "s.min_k_under_cap(198, 0.70, 0.65).k_min",
+   "location": "Proposition 3; worked example",
+   "requires": null
+  },
+  {
+   "id": "cap_198_0.65_pp",
+   "macro": "\\gpqaCorrFloorSixtyFive",
+   "paper": "6.06",
+   "fmt": ".2f",
+   "expr": "s.min_k_under_cap(198, 0.70, 0.65).delta_min_pp",
+   "location": "Proposition 3",
+   "requires": null
+  },
+  {
+   "id": "cap_1319_0.75_k",
+   "macro": "\\gsmCorrKSeventyFive",
+   "paper": "24",
+   "fmt": "int",
+   "expr": "s.min_k_under_cap(1319, 0.70, 0.75).k_min",
+   "location": "Proposition 3; worked example",
+   "requires": null
+  },
+  {
+   "id": "cap_1319_0.75_pp",
+   "macro": "\\gsmCorrFloorSeventyFive",
+   "paper": "1.82",
+   "fmt": ".2f",
+   "expr": "s.min_k_under_cap(1319, 0.70, 0.75).delta_min_pp",
+   "location": "Proposition 3",
+   "requires": null
+  },
+  {
+   "id": "auditB_infeasible_500_48.9",
+   "macro": null,
+   "paper": "False",
+   "fmt": "bool",
+   "expr": "s.from_percentages(500, '48.9', '0.0').feasible",
+   "location": "Table 6 (Audit B)",
+   "requires": null
+  },
+  {
+   "id": "auditB_infeasible_30_44.6",
+   "macro": null,
+   "paper": "False",
+   "fmt": "bool",
+   "expr": "s.from_percentages(30, '44.6', '0.0').feasible",
+   "location": "Table 6 (Audit B)",
+   "requires": null
+  },
+  {
+   "id": "auditB_infeasible_500_62.3",
+   "macro": null,
+   "paper": "False",
+   "fmt": "bool",
+   "expr": "s.from_percentages(500, '62.3', '0.0').feasible",
+   "location": "Table 6 (Audit B)",
+   "requires": null
+  },
+  {
+   "id": "auditB_infeasible_489_63.7",
+   "macro": null,
+   "paper": "False",
+   "fmt": "bool",
+   "expr": "s.from_percentages(489, '63.7', '0.0').feasible",
+   "location": "Table 6 (Audit B)",
+   "requires": null
+  },
+  {
+   "id": "auditB_infeasible_198_68.0",
+   "macro": null,
+   "paper": "False",
+   "fmt": "bool",
+   "expr": "s.from_percentages(198, '68.0', '0.0').feasible",
+   "location": "Table 6 (Audit B)",
+   "requires": null
+  },
+  {
+   "id": "auditB_feasible_489_70.3",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s.from_percentages(489, '70.3', '0.0').feasible",
+   "location": "Table 6 (Audit B)",
+   "requires": null
+  },
+  {
+   "id": "auditB_imp_30_56.7_verdict",
+   "macro": null,
+   "paper": "Impossible",
+   "fmt": "str",
+   "expr": "s.from_percentages(30, '56.7', '50.0').verdict",
+   "location": "Table 6",
+   "requires": null
+  },
+  {
+   "id": "auditB_imp_30_56.7_k",
+   "macro": null,
+   "paper": "2",
+   "fmt": "int",
+   "expr": "s.from_percentages(30, '56.7', '50.0').result.k",
+   "location": "Table 6",
+   "requires": null
+  },
+  {
+   "id": "auditB_imp_30_56.7_pL",
+   "macro": null,
+   "paper": "0.500",
+   "fmt": ".3f",
+   "expr": "s.from_percentages(30, '56.7', '50.0').p_lower",
+   "location": "Table 6",
+   "requires": null
+  },
+  {
+   "id": "auditB_imp_500_93.0_verdict",
+   "macro": null,
+   "paper": "Impossible",
+   "fmt": "str",
+   "expr": "s.from_percentages(500, '93.0', '92.6').verdict",
+   "location": "Table 6",
+   "requires": null
+  },
+  {
+   "id": "auditB_imp_500_93.0_k",
+   "macro": null,
+   "paper": "2",
+   "fmt": "int",
+   "expr": "s.from_percentages(500, '93.0', '92.6').result.k",
+   "location": "Table 6",
+   "requires": null
+  },
+  {
+   "id": "auditB_imp_500_93.0_pL",
+   "macro": null,
+   "paper": "0.500",
+   "fmt": ".3f",
+   "expr": "s.from_percentages(500, '93.0', '92.6').p_lower",
+   "location": "Table 6",
+   "requires": null
+  },
+  {
+   "id": "auditB_imp_164_89.0_verdict",
+   "macro": null,
+   "paper": "Impossible",
+   "fmt": "str",
+   "expr": "s.from_percentages(164, '89.0', '88.4').verdict",
+   "location": "Table 6",
+   "requires": null
+  },
+  {
+   "id": "auditB_imp_164_89.0_k",
+   "macro": null,
+   "paper": "1",
+   "fmt": "int",
+   "expr": "s.from_percentages(164, '89.0', '88.4').result.k",
+   "location": "Table 6",
+   "requires": null
+  },
+  {
+   "id": "auditB_imp_164_89.0_pL",
+   "macro": null,
+   "paper": "1.000",
+   "fmt": ".3f",
+   "expr": "s.from_percentages(164, '89.0', '88.4').p_lower",
+   "location": "Table 6",
+   "requires": null
+  },
+  {
+   "id": "auditB_undet_198_verdict",
+   "macro": null,
+   "paper": "Undetermined",
+   "fmt": "str",
+   "expr": "s.from_percentages(198, '59.6', '56.6').verdict",
+   "location": "Table 6",
+   "requires": null
+  },
+  {
+   "id": "auditB_undet_198_phistar",
+   "macro": null,
+   "paper": "0.940",
+   "fmt": ".3f",
+   "expr": "s.from_percentages(198, '59.6', '56.6').result.phi_star",
+   "location": "Table 6; Sec. 7.2",
+   "requires": null
+  },
+  {
+   "id": "auditB_guar_30_verdict",
+   "macro": null,
+   "paper": "Guaranteed",
+   "fmt": "str",
+   "expr": "s.from_percentages(30, '80.0', '23.3').verdict",
+   "location": "Table 6",
+   "requires": null
+  },
+  {
+   "id": "auditB_guar_30_pU",
+   "macro": null,
+   "paper": "0.0023",
+   "fmt": ".4f",
+   "expr": "s.from_percentages(30, '80.0', '23.3').p_upper",
+   "location": "Table 6",
+   "requires": null
+  },
+  {
+   "id": "auditB_guar_t_30_0517",
+   "macro": null,
+   "paper": "34.9",
+   "fmt": ".1f",
+   "expr": "s.guarantee_threshold(30, 0.517)",
+   "location": "Table 6 note (i)",
+   "requires": null
+  },
+  {
+   "id": "fisher_Tmax",
+   "macro": null,
+   "paper": "20.79",
+   "fmt": ".2f",
+   "expr": "s.fisher_range([(100, 50, 47)] * 5).T_max",
+   "location": "Appendix A, Proposition 4 example",
+   "requires": null
+  },
+  {
+   "id": "fisher_p",
+   "macro": null,
+   "paper": "0.0226",
+   "fmt": ".4f",
+   "expr": "s.fisher_range([(100, 50, 47)] * 5).p_lower",
+   "location": "Appendix A, Proposition 4 example",
+   "requires": null
+  },
+  {
+   "id": "pooled_K",
+   "macro": null,
+   "paper": "15",
+   "fmt": "int",
+   "expr": "s.pooled_bounds([(100, 50, 47)] * 5).K",
+   "location": "Appendix A, Proposition 4 example",
+   "requires": null
+  },
+  {
+   "id": "pooled_pE_15_0",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s.p_exact_fraction(15, 0) == Fraction(1, 2**14)",
+   "location": "Appendix A, Proposition 4 example",
+   "requires": null
+  },
+  {
+   "id": "bootstrap_remark_k4",
+   "macro": null,
+   "paper": "0.125",
+   "fmt": ".3f",
+   "expr": "s.p_exact(4, 0)",
+   "location": "Remark 2 (bootstrap): k=4 has exact p >= 2^-3",
+   "requires": null
+  },
+  {
+   "id": "auditB_all_counts",
+   "macro": null,
+   "paper": "Impossible=3;Infeasible at R=1=6;Undetermined=1;avg@R, no paired SE=9;Guaranteed=16",
+   "fmt": "str",
+   "expr": "audit_b_counts()",
+   "location": "Sec. 7.2 (auditBAll macros)",
+   "requires": "audits"
+  },
+  {
+   "id": "ss_3_0_20",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s_unc.p_suissa_shuster(3, 0, 20) >= 0.097",
+   "location": "Proposition 1 (computed)",
+   "requires": "scipy"
+  },
+  {
+   "id": "ss_5_0_20",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s_unc.p_suissa_shuster(5, 0, 20) <= 0.05",
+   "location": "Proposition 1 (computed)",
+   "requires": "scipy"
+  },
+  {
+   "id": "ss_3_0_60",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s_unc.p_suissa_shuster(3, 0, 60) >= 0.097",
+   "location": "Proposition 1 (computed)",
+   "requires": "scipy"
+  },
+  {
+   "id": "ss_5_0_60",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s_unc.p_suissa_shuster(5, 0, 60) <= 0.05",
+   "location": "Proposition 1 (computed)",
+   "requires": "scipy"
+  },
+  {
+   "id": "ss_3_0_100",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s_unc.p_suissa_shuster(3, 0, 100) >= 0.097",
+   "location": "Proposition 1 (computed)",
+   "requires": "scipy"
+  },
+  {
+   "id": "ss_5_0_100",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s_unc.p_suissa_shuster(5, 0, 100) <= 0.05",
+   "location": "Proposition 1 (computed)",
+   "requires": "scipy"
+  },
+  {
+   "id": "ss_3_0_200",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s_unc.p_suissa_shuster(3, 0, 200) >= 0.097",
+   "location": "Proposition 1 (computed)",
+   "requires": "scipy"
+  },
+  {
+   "id": "ss_5_0_200",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s_unc.p_suissa_shuster(5, 0, 200) <= 0.05",
+   "location": "Proposition 1 (computed)",
+   "requires": "scipy"
+  },
+  {
+   "id": "ss_3_0_500",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s_unc.p_suissa_shuster(3, 0, 500) >= 0.097",
+   "location": "Proposition 1 (computed)",
+   "requires": "scipy"
+  },
+  {
+   "id": "ss_5_0_500",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s_unc.p_suissa_shuster(5, 0, 500) <= 0.05",
+   "location": "Proposition 1 (computed)",
+   "requires": "scipy"
+  },
+  {
+   "id": "ss_4_0_20",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s_unc.p_suissa_shuster(4, 0, 20) > 0.05",
+   "location": "Proposition 1 (computed)",
+   "requires": "scipy"
+  },
+  {
+   "id": "ss_4_0_60",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s_unc.p_suissa_shuster(4, 0, 60) > 0.05",
+   "location": "Proposition 1 (computed)",
+   "requires": "scipy"
+  },
+  {
+   "id": "ss_4_0_100",
+   "macro": null,
+   "paper": "True",
+   "fmt": "bool",
+   "expr": "s_unc.p_suissa_shuster(4, 0, 100) > 0.05",
+   "location": "Proposition 1 (computed)",
+   "requires": "scipy"
+  }
+ ]
+}
