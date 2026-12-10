@@ -69,7 +69,7 @@ Every number the package prints for the paper's examples is checked against the 
   journal = {Preprint, under review at Machine Learning},
   year    = {2026},
   url     = {https://github.com/mahmoudsajjadi/sixitem},
-  note    = {Research Square RSID: rs-12064958; under review at Machine Learning}
+  note    = {under review at Machine Learning}
 }
 ```
 
