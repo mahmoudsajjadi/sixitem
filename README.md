@@ -8,6 +8,8 @@
 
 ![The Six-Item Rule explainer preview](assets/six_item_rule_preview.gif)
 
+*[Watch the 56-second explainer video with narration and music (1080p MP4)](assets/six_item_rule_explainer.mp4)*
+
 At two-sided α = 0.05, a single-run gain of fewer than **six net items** cannot be significant
 under an exact McNemar test, on any benchmark and for any item correlation. Above that floor,
 `sixitem` computes the sharp range of the paired p-value over every 2×2 table compatible with

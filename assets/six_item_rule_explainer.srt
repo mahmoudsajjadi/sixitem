@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:04,000
+Leaderboards celebrate small accuracy gains.
+
+2
+00:00:04,000 --> 00:00:08,000
+72 versus 70 percent on 500 items. Is that significant?
+
+3
+00:00:08,000 --> 00:00:13,000
+Percentages hide which items each model solved.
+
+4
+00:00:13,000 --> 00:00:18,000
+The same scores give p-values from 0.002 to 0.597.
+
+5
+00:00:18,000 --> 00:00:24,000
+The six-item rule: fewer than six net wins can never pass the exact McNemar test.
+
+6
+00:00:24,000 --> 00:00:30,000
+At the 5% level: 20 points on AIME, 3 on GPQA, and 1.2 on SWE-bench.
+
+7
+00:00:30,000 --> 00:00:35,000
+In audited panels, 48% of Verified and 86% of Lite adjacent gaps fall short.
+
+8
+00:00:35,000 --> 00:00:40,000
+Marginals alone yield three verdicts: Impossible, Undetermined, or Guaranteed.
+
+9
+00:00:40,000 --> 00:00:44,000
+More runs reduce run noise, but item variation remains.
+
+10
+00:00:44,000 --> 00:00:48,000
+Only more items raise the statistical power ceiling.
+
+11
+00:00:48,000 --> 00:00:52,000
+Check any benchmark claim with one command or the free web calculator.
+
+12
+00:00:52,000 --> 00:00:56,000
+Try the open-source tool and cite The Six-Item Rule.
