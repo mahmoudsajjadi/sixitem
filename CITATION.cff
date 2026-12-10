@@ -7,6 +7,7 @@ type: software
 title: "sixitem: exact checks for benchmark comparisons from reported accuracies"
 version: 0.1.0
 license: MIT
+doi: "10.5281/zenodo.25070286"
 repository-code: "https://github.com/mahmoudsajjadi/sixitem"
 url: "https://mahmoudsajjadi.github.io/sixitem"
 authors:
@@ -26,4 +27,5 @@ preferred-citation:
     - name: "Sajjadi Mohammadabadi, Seyed Mahmoud"
   journal: "Preprint, under review at Machine Learning"
   year: "2026"
-  url: "https://github.com/mahmoudsajjadi/sixitem"
+  doi: "10.5281/zenodo.25070286"
+  url: "https://doi.org/10.5281/zenodo.25070286"

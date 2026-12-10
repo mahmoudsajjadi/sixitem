@@ -3,6 +3,7 @@
 [![six-item rule: checked](assets/badges/checked.svg)](https://mahmoudsajjadi.github.io/sixitem)
 [![PyPI](https://img.shields.io/pypi/v/sixitem)](https://pypi.org/project/sixitem/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070286.svg)](https://doi.org/10.5281/zenodo.25070286)
 
 **What reported benchmark accuracies can and cannot say about significance.**
 
@@ -32,7 +33,7 @@ Cite: sixitem cite
 - **Interactive Space (Hugging Face)**: https://huggingface.co/spaces/sajjadi/sixitem
 - **Calculator** (offline, no tracking): https://mahmoudsajjadi.github.io/sixitem/calculator/
 - **Documentation**: https://mahmoudsajjadi.github.io/sixitem
-- **Paper**: https://github.com/mahmoudsajjadi/sixitem
+- **Paper (Preprint)**: https://doi.org/10.5281/zenodo.25070286
 
 ## What is in this repository
 
@@ -68,8 +69,8 @@ Every number the package prints for the paper's examples is checked against the 
   author  = {Sajjadi Mohammadabadi, Seyed Mahmoud},
   journal = {Preprint, under review at Machine Learning},
   year    = {2026},
-  url     = {https://github.com/mahmoudsajjadi/sixitem},
-  note    = {under review at Machine Learning}
+  doi     = {10.5281/zenodo.25070286},
+  url     = {https://doi.org/10.5281/zenodo.25070286}
 }
 ```
 
